@@ -1,0 +1,34 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Gap vectors against our implementation
+        run: node test/gaps.mjs
+      - name: README numbers match the evidence files
+        run: node tools/claims.mjs
+      - name: Fetch AWS shared fixtures at the pinned commit (not stored in this repository)
+        run: |
+          mkdir aws-lokaal
+          for f in keys.json quote.json payment-token.json dpop-proof.json behaviour-vectors.json; do
+            curl -fsSL "https://raw.githubusercontent.com/aws/fiat-extension-for-x402/db190e177249091e041abf35e1b1ecd17eff3606/test/fixtures/cross-lang/$f" -o "aws-lokaal/$f"
+          done
+      - name: Shared AWS fixtures against our implementation
+        run: AWS_FIXTURES=aws-lokaal node test/aws-fixtures.mjs
+      - name: Mutation matrix
+        run: AWS_FIXTURES=aws-lokaal MUT_TMP=/tmp/x402-mutatie node test/mutatie.mjs

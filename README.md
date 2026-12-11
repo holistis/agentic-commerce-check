@@ -50,3 +50,7 @@ The facilitator verify and settle calls, the KMS and JWKS key resolvers, replay 
 ## License
 
 MIT. The names AWS, AWS Marketplace and x402 belong to their owners.
+
+## Contact
+
+Questions or private reviews of Agentic Commerce endpoints: tokenizen.nl/work-with-us
