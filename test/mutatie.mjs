@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process'
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..')
 const TMP = process.env.MUT_TMP || path.join(ROOT, '..', 'x402-mutatie-tmp')
 if (!/mutatie/i.test(path.basename(TMP)) || path.resolve(TMP) === ROOT) { console.log('STOP: MUT_TMP moet een eigen wegwerpmap zijn waarvan de naam mutatie bevat (hij wordt gewist)'); process.exit(2) }
+if (process.env.AWS_FIXTURES) process.env.AWS_FIXTURES = path.resolve(process.env.AWS_FIXTURES)  // de proeven draaien in een andere map: een relatief pad zou daar niets vinden
 const bron = fs.readFileSync(path.join(ROOT, 'lib', 'verify.mjs'), 'utf8')
 
 const M = [
@@ -54,6 +55,8 @@ function bouwTmp(libTekst) {
 }
 const draai = (script) => spawnSync(process.execPath, [script], { cwd: TMP, env: { ...process.env }, encoding: 'utf8' }).status
 
+bouwTmp(bron)
+if (draai('test/aws-fixtures.mjs') !== 0 || draai('test/gaps.mjs') !== 0) { console.log('STOP: de ongewijzigde kopie is niet groen (controleer AWS_FIXTURES); een rode basis laat elke mutatie gevangen lijken'); fs.rmSync(TMP, { recursive: true, force: true }); process.exit(2) }
 let aws = 0, gap = 0
 const overleeft = []
 for (const [naam, zoek, vervang] of M) {

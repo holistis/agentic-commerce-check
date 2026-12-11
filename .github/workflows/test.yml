@@ -29,6 +29,6 @@ jobs:
             curl -fsSL "https://raw.githubusercontent.com/aws/fiat-extension-for-x402/db190e177249091e041abf35e1b1ecd17eff3606/test/fixtures/cross-lang/$f" -o "aws-lokaal/$f"
           done
       - name: Shared AWS fixtures against our implementation
-        run: AWS_FIXTURES=aws-lokaal node test/aws-fixtures.mjs
+        run: AWS_FIXTURES="$PWD/aws-lokaal" node test/aws-fixtures.mjs
       - name: Mutation matrix
-        run: AWS_FIXTURES=aws-lokaal MUT_TMP=/tmp/x402-mutatie node test/mutatie.mjs
+        run: AWS_FIXTURES="$PWD/aws-lokaal" MUT_TMP=/tmp/x402-mutatie node test/mutatie.mjs
