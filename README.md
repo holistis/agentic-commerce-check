@@ -1,15 +1,17 @@
 # agentic-commerce-quote-check
 
-A small, dependency-free second implementation of the wire rules of the AWS Marketplace Agentic Commerce `exact` scheme (quote token, payment token, DPoP proof, price parsing), plus extra test vectors for rules the shared AWS fixtures do not exercise.
+A small, separately written test implementation of selected validation and parsing rules of the AWS Marketplace Agentic Commerce `exact` scheme (quote token, payment token, DPoP proof, price parsing), plus extra test vectors, mostly negative and edge cases, that the shared AWS fixture set does not contain. The implementation (`lib/verify.mjs`) uses only the Node standard library; the test workflow around it needs the AWS packages and, for Python, a venv.
 
-Not affiliated with AWS. Not a replacement for the AWS SDKs. Test keys only. No vulnerability was found.
+This is a compatibility and test-coverage project, not an independent audit or vulnerability assessment. It was developed using AWS documentation and AWS-authored fixtures. Matching the fixtures shows compatibility with those fixtures, not correctness, and no claim is made that the AWS SDKs or the scheme are free of vulnerabilities.
+
+Not affiliated with AWS. Not a replacement for the AWS SDKs. Test keys only.
 
 Cite as: Abdellah Ouadoudi, github.com/holistis, 2026-12-11.
 
 ## What is here
 
 - `lib/verify.mjs`: our own implementation, Node standard library only (`node:crypto`). It was written from the AWS documentation and AWS's shared cross-language fixtures. We read those fixtures before building, so this is vector-informed, not spec-only, and it is our own review, not an independent audit.
-- `test/aws-fixtures.mjs`: runs the shared fixtures of `aws/fiat-extension-for-x402` (`test/fixtures/cross-lang`, commit `db190e1`) against `lib/verify.mjs`. The AWS files are not copied into this repository (Apache-2.0, see their repository); point `AWS_FIXTURES` at a local copy.
+- `test/aws-fixtures.mjs`: runs the shared fixtures of `aws/fiat-extension-for-x402` (`test/fixtures/cross-lang`, commit `db190e1`) against `lib/verify.mjs`. At that commit the AWS fixture README says no other SDK consumes these files yet. The AWS files are not copied into this repository (Apache-2.0, see their repository); point `AWS_FIXTURES` at a local copy.
 - `vectors/gap-vectors.json`: 27 extra cases with fixed token bytes and our own test keys (17 verifier, 10 DPoP). Each case names the rule it tests and where that rule comes from (an RFC or the AWS documentation). Expected outcomes follow that rule, not any implementation. Other SDKs can run the file as is.
 - `test/mutatie.mjs`: removes or changes one rule at a time in `lib/verify.mjs` and re-runs the tests. A rule that no test notices is a gap in the test set.
 - `test/gaps.mjs` and `test/gaps_py.py`: run the gap vectors against our code, the published `@aws/fiat-extension-for-x402` and the published `fiat-extension-for-x402` for Python.
@@ -23,7 +25,7 @@ Cite as: Abdellah Ouadoudi, github.com/holistis, 2026-12-11.
 <!-- claim:sdks ts=26 py=26 total=27 -->
 - Published SDKs against the gap vectors: `@aws/fiat-extension-for-x402` 1.0.3 agrees on 26 of 27, `fiat-extension-for-x402` 1.0.2 (Python) agrees on 26 of 27. Both differ on the same case: a DPoP proof whose `iat` is a string of digits is accepted (RFC 9449 expects a number). The AWS fixture README already lists a digit-string `iat` as a known lenient case for payment tokens; it does not say the same for DPoP proofs. This is a hardening note, not a vulnerability.
 <!-- claim:mutations total=31 aws=15 gap=12 survive=4 -->
-- Mutation matrix: 31 rule mutations of our implementation. The shared AWS fixtures alone notice 15. Our gap vectors notice 12 more. 4 survive both, and all 4 are equivalent: the removed check is defense in depth and the outcome stays the same (missing `kid`, key curve versus algorithm, key `alg` versus token `alg`, signature length). Rules the shared AWS fixtures do not exercise include the payment token, quote and DPoP signature checks, the binding of the payment token to its quote, quote expiry, DPoP `ath`, `typ`, `jti` and private-key-in-header. The AWS SDK test suites may cover some of these elsewhere; this only concerns the shared fixtures that other SDKs are meant to consume.
+- Mutation matrix: 31 rule mutations of our implementation. The shared AWS fixtures alone notice 15. Our gap vectors notice 12 more. 4 survive both. For each of those four (missing `kid`, key curve versus algorithm, key `alg` versus token `alg`, signature length) another check still rejects the inputs we tried, so they look redundant for the cases examined; we did not prove semantic equivalence. The shared AWS fixtures contain valid signed examples, so signatures, the quote binding and `ath` are exercised in the passing direction. What they do not contain are negative cases for these rules: a tampered or wrongly signed payment token, quote or DPoP proof, a payment token that carries a different quote, an expired quote, a wrong `ath`, `typ` or missing `jti`, and a private key in the DPoP header. The AWS SDK test suites may cover some of these elsewhere; this only concerns the shared fixture set that other SDKs are meant to consume.
 
 ## Test the tester
 
