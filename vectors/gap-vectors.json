@@ -1,0 +1,574 @@
+{
+ "formatVersion": 1,
+ "description": "TEST KEYS ONLY. Gap vectors for the AWS Marketplace Agentic Commerce wire rules the AWS shared fixtures do not exercise. Tokens are fixed bytes; do not regenerate, add a new case instead. Expected outcomes follow the cited rule (an RFC or the AWS documentation), not any implementation.",
+ "keys": {
+  "sellerPublicJwk": {
+   "kty": "EC",
+   "crv": "P-256",
+   "x": "MDrXyjdARcTU6JULaVYOttiz3YbZIVNi2-mPVQfaNlQ",
+   "y": "sMibKoPzLyz8W_mRwGYvMa_5ZcetokNj3KnRb-LQbeY",
+   "alg": "ES256",
+   "kid": "gap-seller-1",
+   "use": "sig"
+  },
+  "serviceJwks": {
+   "keys": [
+    {
+     "kty": "EC",
+     "crv": "P-384",
+     "x": "IjFWhPOdr-TiFpGdJGtA3Auudro7zVFPJFnzDys7e86jm6TrE174Pgpnsappjy7O",
+     "y": "f7-Tr81ivOzQTktZ998wxSinmuSLhtdYeOzAwCctsQ0zEHldCJronngJVSgVINVx",
+     "alg": "ES384",
+     "kid": "gap-service-1",
+     "use": "sig"
+    }
+   ]
+  },
+  "buyerThumbprint": "AOFm5X3E31QVlDY6g5sekdCQVfYAAa2nvz2r9UHJmcQ"
+ },
+ "paymentTokenIssuer": "awsmp-agentpay.amazonaws.com",
+ "verifier": [
+  {
+   "id": "G00",
+   "name": "baseline: valid payment",
+   "rule": "control",
+   "ground": "control: the unchanged base must verify",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": true,
+    "payer": "123456789012",
+    "paymentId": "gap-pay-0001"
+   }
+  },
+  {
+   "id": "G01",
+   "name": "payment token: last signature character changed",
+   "rule": "payment token signature is verified",
+   "ground": "RFC 7515 section 5.2 step 8",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk6AdQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_payment"
+   }
+  },
+  {
+   "id": "G02",
+   "name": "payment token: signed with a key that is not in the service JWKS (kid copied)",
+   "rule": "payment token signature is verified against the service JWKS",
+   "ground": "RFC 7515; AWS verifier steps 1 and 2",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.VWJuQcQY0C-niU8nvCtFCN00q_RiGWQwnDv0sSALfH5zBAjGAtWOp4fEa4XLYCw8tv-I2gRzjFWpBoxqUSEl9wz9W6xy7cQgNhqVzUGju0UgrgKrPfN1PwALYV8R6vYN",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_payment"
+   }
+  },
+  {
+   "id": "G03",
+   "name": "payment token: alg none, empty signature",
+   "rule": "unsecured tokens are refused",
+   "ground": "RFC 8725 section 3.2",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJub25lIiwia2lkIjoiZ2FwLXNlcnZpY2UtMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_payment"
+   }
+  },
+  {
+   "id": "G04",
+   "name": "payment token: alg HS256 (key confusion)",
+   "rule": "only the allowed asymmetric algorithms are accepted",
+   "ground": "RFC 8725 section 3.1",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.LXEWQrcmsEQBYnyp-6wy9chTD7GQPMTbAiWHF5IaSIE",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_payment"
+   }
+  },
+  {
+   "id": "G05",
+   "name": "payment token: header says ES256 but the service key is P-384",
+   "rule": "algorithm must match the key curve",
+   "ground": "RFC 7518 section 3.4",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.LmFypLRog7MkgYzFuAHmfylIp4qEsOADFAcjkX9-HzFRsDgciCkL1jpUpjxVIr03KS6cWxPxeDfCnkwYxI2Abda_Xh5BhSOiBk4xQXgstyKsj6-v-sbSVu2Rwik__qzn",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_payment"
+   }
+  },
+  {
+   "id": "G06",
+   "name": "payment token: DER-encoded signature instead of raw R and S",
+   "rule": "ECDSA signatures are the raw R||S form",
+   "ground": "RFC 7518 section 3.4",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.MGUCMQCTj-8K78qTrl1CBWE-Is29R1fFuSvxhgzzprB2inzJMf5nJxpQaBvFS5fBdHTsNTMCMCmLCWsp_wgCJCuxtLr239mMSzol9ImUVh8rF0WOakrsdwdo0N2tQ6By5XQqoEqBYQ",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_payment"
+   }
+  },
+  {
+   "id": "G07",
+   "name": "payment token: kid not in the service JWKS",
+   "rule": "unknown kid is refused",
+   "ground": "AWS verifier step 2",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLXVua25vd24iLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.e_5OEBOa7x-30z8cpRqt9M-ipF5qxzfBCogc9HgpAIAdd5r3kaMmn1DlkZwS5t8m5t-sqdIzgIFWpVUbBm-lK2s6bVCqXUw9-6rhjMqMJuSf3Q7GStSxEzBEnlRv1O1o",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_payment"
+   }
+  },
+  {
+   "id": "G08",
+   "name": "quote: a signature character changed (token and requirements carry the same tampered quote)",
+   "rule": "quote signature is verified",
+   "ground": "AWS verifier step 4",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcUFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.RfKa39RVjKIODQkpbJNEkWrlUhdDBW-cqWQ77OjuqBTm63kZUsFRaoz8PZuAsbwUpCWeSwS0qcdgOANfmRRTslxvS3E1qyxCsHFx6raqXmy-fnA-0iix2VUjRdDbQnTa",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSqACe4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_quote"
+   }
+  },
+  {
+   "id": "G09",
+   "name": "quote: signed by a key that is not the configured seller key",
+   "rule": "the seller key is configured, never taken from the token",
+   "ground": "AWS verifier step 4",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEuaWp6TTZyWWNVQzRrNTI4eVBoeGZuMElRTmFncGxobkpZSHhubThaSFpaZkx5Z2I0YW5pNzJPNVVpN09ZOTE1T2pnd21PQy1ZaV84U1VuLUU1N2JhcmciLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.W1c9lpPUPoPIsbGIndt4PEkYr0V2tRk4PQ-XhjwIcmP9yxPpm4AOfakkFe0KiSrPNACu3A8cFP61LmM69cdYNmI_7HpFOUeYVNrdtf17EzTTa77a-zT97RBD7TNFJKdy",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.ijzM6rYcUC4k528yPhxfn0IQNagplhnJYHxnm8ZHZZfLygb4ani72O5Ui7OY915OjgwmOC-Yi_8SUn-E57barg"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_quote"
+   }
+  },
+  {
+   "id": "G10",
+   "name": "quote: exp in the past",
+   "rule": "an expired quote is refused",
+   "ground": "AWS verifier step 5; AWS type AgenticCommerceInvalidReason: quote_expired",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd01EQTFMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEuaWpwSDF1aWNCRjl1SXFjb1JPWjlKSC1tUHB4WFlsc21qTDlsNmZkX3Q3c1M3aFR0WTU0X2N2aVhUdXFxQk9zTjFmYnhNLVFLOWlMeVFKMnRjNnlHb1EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.ov3HewZrcJt-GAKKi5098Xx8J12lSGTP6yp2j5ar2fVVSUZY-wYcp8ZdOYh83zfTOe0ZcfUby5Vtj4aY8aRuk1mH_YJ3RIkkCdb_-3awImymxNOchPwA8Td_Xf8YTd7x",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMDA1LCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.ijpH1uicBF9uIqcoROZ9JH-mPpxXYlsmjL9l6fd_t7sS7hTtY54_cviXTuqqBOsN1fbxM-QK9iLyQJ2tc6yGoQ"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "quote_expired"
+   }
+  },
+  {
+   "id": "G11",
+   "name": "quote: iat one hour in the future",
+   "rule": "a quote issued in the future is refused",
+   "ground": "AWS quote guidelines (iat at most 5 minutes in the future)",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd016WXhNQ3dpWlhod0lqb3hOemt3TURBek9UQXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEuRXluYlNKZFA1dU03RElnQzVpMUhteE5VN205UXREcm1zOHhTTmFyaWVobk9BcVE3ODBtWmlNbTY0LW5JYm9CVm10aGN2ZENGUXl2UU9nM21jb3hCLWciLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.Ix3aRo9SZF6dP51cMl3FAcdRv6QwFZT9bTmeU8RoRv6PEfKfYBilm5qru4Nodw7PkTlGhs7r0QZEFBPw2OlJ92nujbAUg0YnkRy-GUFv0-raky4_Vt7nSA-rwBc1r4P5",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMzYxMCwiZXhwIjoxNzkwMDAzOTAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.EynbSJdP5uM7DIgC5i1HmxNU7m9QtDrms8xSNariehnOAqQ780mZiMm64-nIboBVmthcvdCFQyvQOg3mcoxB-g"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_quote"
+   }
+  },
+  {
+   "id": "G12",
+   "name": "payment token carries another valid quote than the requirements name",
+   "rule": "the embedded quote must equal the quote in the requirements",
+   "ground": "AWS verifier step 3",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lUSWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEuVENZd2Z5Q3dydEUzOTd5dGhMa1FBZk85N2NWSV9tQ0hTNlA4US1WWXVsT1gtOTBOSEMyekl1cEQxcWkyWTNfLXFYclItdjdTaFNPclgtOTFoMC1mSGciLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.MbVPK2MiNcJThLVk3hDQNVh6Yt3f55CpXPcsDmqLO9iUGvCynKf3XZNcLRru7NiopHW4HRdgS29gWVcU29o1CAXcWvlFyxuGr_rvDUUvPQaTWOybDhC8DZn_e_zKaXOW",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_quote"
+   }
+  },
+  {
+   "id": "G13",
+   "name": "requirements ask for a higher amount",
+   "rule": "amount must match the quote",
+   "ground": "AWS verifier step 6",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+   "requirements": {
+    "amount": "0.20",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_payment"
+   }
+  },
+  {
+   "id": "G14",
+   "name": "requirements ask for another currency",
+   "rule": "currency must match the quote",
+   "ground": "AWS verifier step 6",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:EUR",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_payment"
+   }
+  },
+  {
+   "id": "G15",
+   "name": "payment_id is an empty string",
+   "rule": "a payment id is required",
+   "ground": "AWS README (single-use key is required)",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.HMmEFJQRIUrfWQuGydMFxgXKhNljrsS_E5rNzAHI_3AzOWkiubK9PlruXMKTcAXvo_BFyhNeUhfDrjv9806yfqOT5sxEvZSAyXsFyf5KXkEnwsG2FkhKDkA8oRufWhAj",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_payment"
+   }
+  },
+  {
+   "id": "G16",
+   "name": "payment_id is a number",
+   "rule": "a payment id is a string",
+   "ground": "AWS README",
+   "now": 1790000010,
+   "token": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoxMjM0NSwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.H_SFZf5VkFL3tZDpBxleOm527LhptXXC_Bh2C5BAUoDHOhW5jLvj6AB61Aj4dS1KuDbvoQo7d4TdLCxgBM3UIZYkm4TaOSEk--J5pE4x_lEmu9nwHcjmMoZMSagv4N21",
+   "requirements": {
+    "amount": "0.10",
+    "asset": "iso4217:USD",
+    "scheme": "exact",
+    "network": "aws:base",
+    "extra": {
+     "quoteToken": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImdhcC1zZWxsZXItMSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbSIsImF1ZCI6ImF3czptYXJrZXRwbGFjZSIsImlhdCI6MTc5MDAwMDAwMCwiZXhwIjoxNzkwMDAwMzAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwYTEiLCJwcmljZSI6eyJhbW91bnQiOiIwLjEwIiwiY3VycmVuY3kiOiJVU0QifSwic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiYXdzOmJhc2UiLCJwYXlUbyI6InByb2QtZ2FwMDAwMDAwMSIsInJlZmVyZW5jZSI6IlJFU09VUkNFIiwic2V0dGxlbWVudCI6eyJtb2RlIjoiaW1tZWRpYXRlIiwicHJvZHVjdF9pZCI6InByb2QtZ2FwMDAwMDAwMSJ9LCJkZXNjcmlwdGlvbiI6IldlYXRoZXIifQ.vLm2c4_gSq1Ce4avb_GNk5FKN6SAo9mz0OWAxwy19kkAwYykn90HqsXW5aiUTMa-zcHAScnQu9C40MwJtsiWcA"
+    }
+   },
+   "expected": {
+    "isValid": false,
+    "invalidReason": "invalid_payment"
+   }
+  }
+ ],
+ "dpop": [
+  {
+   "id": "D00",
+   "name": "baseline: valid DPoP proof",
+   "rule": "control",
+   "ground": "control",
+   "now": 1790000010,
+   "options": {
+    "htm": "GET",
+    "htu": "https://seller.example.com/weather",
+    "accessToken": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+    "maxAge": 60
+   },
+   "proof": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImRwb3Arand0IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiUlAyOVg3eGlrZnFTWW9mSEdKaHlpX3VQVzlzV1BJTkxHMExsRlNic2czYyIsInkiOiJjVWI2NW92dUJmYnp5NWdWcW9ZYkRKMXhOUHJxeGZ1MVNNbVotQ1RVUU1BIn19.eyJqdGkiOiJnYXAtZHBvcC0wMDAxIiwiaHRtIjoiR0VUIiwiaHR1IjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20vd2VhdGhlciIsImlhdCI6MTc5MDAwMDAwMCwiYXRoIjoiNWVwTmZjaTBaaEhlWE94Y2RYcjBWRUZJSnNnZ3BnMVZHeVFCREZoaWdLQSJ9.Pq3kghLw5dAlHjELlcshHdrdrxi3oVlB5PEZ0DgphQFvNsGHlvSs-NO2-EoVQeZtJXFj-1uJZKsFyhV1JQRoow",
+   "expected": {
+    "claims": {
+     "jti": "gap-dpop-0001",
+     "htm": "GET",
+     "htu": "https://seller.example.com/weather",
+     "iat": 1790000000,
+     "ath": "5epNfci0ZhHeXOxcdXr0VEFIJsggpg1VGyQBDFhigKA"
+    }
+   }
+  },
+  {
+   "id": "D01",
+   "name": "proof: ath of another access token",
+   "rule": "ath binds the proof to the access token",
+   "ground": "RFC 9449 section 4.3 item 10",
+   "now": 1790000010,
+   "options": {
+    "htm": "GET",
+    "htu": "https://seller.example.com/weather",
+    "accessToken": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+    "maxAge": 60
+   },
+   "proof": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImRwb3Arand0IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiUlAyOVg3eGlrZnFTWW9mSEdKaHlpX3VQVzlzV1BJTkxHMExsRlNic2czYyIsInkiOiJjVWI2NW92dUJmYnp5NWdWcW9ZYkRKMXhOUHJxeGZ1MVNNbVotQ1RVUU1BIn19.eyJqdGkiOiJnYXAtZHBvcC0wMDAxIiwiaHRtIjoiR0VUIiwiaHR1IjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20vd2VhdGhlciIsImlhdCI6MTc5MDAwMDAwMCwiYXRoIjoiMlNtS0VOR3djMWczM0V2WVhheGtHdzg4N3lla2ZsMVRwVTh2UDFzdnpfbyJ9.gUlLaZrWX6O0n0Tr2tpbV_QJ50pCI79XOQ7Kaqslb8TYVEEEPWFBx8ZQB45EBE6dlRi8z3IgQOZWms3DJO4Dkg",
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "id": "D02",
+   "name": "proof: last signature character changed",
+   "rule": "the proof signature is verified",
+   "ground": "RFC 9449 section 4.3 item 5",
+   "now": 1790000010,
+   "options": {
+    "htm": "GET",
+    "htu": "https://seller.example.com/weather",
+    "accessToken": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+    "maxAge": 60
+   },
+   "proof": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImRwb3Arand0IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiUlAyOVg3eGlrZnFTWW9mSEdKaHlpX3VQVzlzV1BJTkxHMExsRlNic2czYyIsInkiOiJjVWI2NW92dUJmYnp5NWdWcW9ZYkRKMXhOUHJxeGZ1MVNNbVotQ1RVUU1BIn19.eyJqdGkiOiJnYXAtZHBvcC0wMDAxIiwiaHRtIjoiR0VUIiwiaHR1IjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20vd2VhdGhlciIsImlhdCI6MTc5MDAwMDAwMCwiYXRoIjoiNWVwTmZjaTBaaEhlWE94Y2RYcjBWRUZJSnNnZ3BnMVZHeVFCREZoaWdLQSJ9.wM23ixV1vfAVHMqvNVvDzlCndE4XDn-HU-QYjBTyNGXKbUrabEgUruIrXMFgwHg1qa0SVaxr7TQqxm5U7A7gNA",
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "id": "D03",
+   "name": "proof: signed with another key than the header jwk",
+   "rule": "the proof is signed with the embedded key",
+   "ground": "RFC 9449 section 4.3 item 6",
+   "now": 1790000010,
+   "options": {
+    "htm": "GET",
+    "htu": "https://seller.example.com/weather",
+    "accessToken": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+    "maxAge": 60
+   },
+   "proof": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImRwb3Arand0IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiUlAyOVg3eGlrZnFTWW9mSEdKaHlpX3VQVzlzV1BJTkxHMExsRlNic2czYyIsInkiOiJjVWI2NW92dUJmYnp5NWdWcW9ZYkRKMXhOUHJxeGZ1MVNNbVotQ1RVUU1BIn19.eyJqdGkiOiJnYXAtZHBvcC0wMDAxIiwiaHRtIjoiR0VUIiwiaHR1IjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20vd2VhdGhlciIsImlhdCI6MTc5MDAwMDAwMCwiYXRoIjoiNWVwTmZjaTBaaEhlWE94Y2RYcjBWRUZJSnNnZ3BnMVZHeVFCREZoaWdLQSJ9.WJRPEzOugfIUSwNIrkpJwsjTTPt8xP-U_3OKaf9vaeCgvNp97g4iGxMbMJzud2XVg54jvd_q_CKuHq0uNvwxBw",
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "id": "D04",
+   "name": "proof: typ is JWT",
+   "rule": "typ must be dpop+jwt",
+   "ground": "RFC 9449 section 4.2",
+   "now": 1790000010,
+   "options": {
+    "htm": "GET",
+    "htu": "https://seller.example.com/weather",
+    "accessToken": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+    "maxAge": 60
+   },
+   "proof": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImp3ayI6eyJrdHkiOiJFQyIsImNydiI6IlAtMjU2IiwieCI6IlJQMjlYN3hpa2ZxU1lvZkhHSmh5aV91UFc5c1dQSU5MRzBMbEZTYnNnM2MiLCJ5IjoiY1ViNjVvdnVCZmJ6eTVnVnFvWWJESjF4TlBycXhmdTFTTW1aLUNUVVFNQSJ9fQ.eyJqdGkiOiJnYXAtZHBvcC0wMDAxIiwiaHRtIjoiR0VUIiwiaHR1IjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20vd2VhdGhlciIsImlhdCI6MTc5MDAwMDAwMCwiYXRoIjoiNWVwTmZjaTBaaEhlWE94Y2RYcjBWRUZJSnNnZ3BnMVZHeVFCREZoaWdLQSJ9.xRstJjHqX9-9P04N4pdclneYUK9unRJiKcpZpBk12Rj-ZESOn-45ubQB05XJRcbX2XuwW4CAN9TAxFihnvDh_w",
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "id": "D05",
+   "name": "proof: typ in capitals (DPoP+JWT)",
+   "rule": "typ is compared case-insensitively",
+   "ground": "RFC 7515 section 4.1.9",
+   "now": 1790000010,
+   "options": {
+    "htm": "GET",
+    "htu": "https://seller.example.com/weather",
+    "accessToken": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+    "maxAge": 60
+   },
+   "proof": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkRQb1ArSldUIiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiUlAyOVg3eGlrZnFTWW9mSEdKaHlpX3VQVzlzV1BJTkxHMExsRlNic2czYyIsInkiOiJjVWI2NW92dUJmYnp5NWdWcW9ZYkRKMXhOUHJxeGZ1MVNNbVotQ1RVUU1BIn19.eyJqdGkiOiJnYXAtZHBvcC0wMDAxIiwiaHRtIjoiR0VUIiwiaHR1IjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20vd2VhdGhlciIsImlhdCI6MTc5MDAwMDAwMCwiYXRoIjoiNWVwTmZjaTBaaEhlWE94Y2RYcjBWRUZJSnNnZ3BnMVZHeVFCREZoaWdLQSJ9.YToEwZmWms76nOV6c8hb58HFNVwueo9phq8KeyZqbetd-bxqfIJ0tDRi7WkbVZXlJ58sEX0dG_1ESF8hXuH4Fg",
+   "expected": {
+    "claims": {
+     "jti": "gap-dpop-0001",
+     "htm": "GET",
+     "htu": "https://seller.example.com/weather",
+     "iat": 1790000000,
+     "ath": "5epNfci0ZhHeXOxcdXr0VEFIJsggpg1VGyQBDFhigKA"
+    }
+   }
+  },
+  {
+   "id": "D06",
+   "name": "proof: jti missing",
+   "rule": "jti is required",
+   "ground": "RFC 9449 section 4.2",
+   "now": 1790000010,
+   "options": {
+    "htm": "GET",
+    "htu": "https://seller.example.com/weather",
+    "accessToken": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+    "maxAge": 60
+   },
+   "proof": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImRwb3Arand0IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiUlAyOVg3eGlrZnFTWW9mSEdKaHlpX3VQVzlzV1BJTkxHMExsRlNic2czYyIsInkiOiJjVWI2NW92dUJmYnp5NWdWcW9ZYkRKMXhOUHJxeGZ1MVNNbVotQ1RVUU1BIn19.eyJodG0iOiJHRVQiLCJodHUiOiJodHRwczovL3NlbGxlci5leGFtcGxlLmNvbS93ZWF0aGVyIiwiaWF0IjoxNzkwMDAwMDAwLCJhdGgiOiI1ZXBOZmNpMFpoSGVYT3hjZFhyMFZFRklKc2dncGcxVkd5UUJERmhpZ0tBIn0.FXnqiTX_BjtubeUJ_W-kBKgfWRiFWv60UTjirQ1K8ZOrw1Z2kY6_FxpmpDPEyjicbetBHeWeff4ZjWnqLNaUiw",
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "id": "D07",
+   "name": "proof: header jwk contains a private key (d)",
+   "rule": "the embedded key must be public",
+   "ground": "RFC 9449 section 4.2",
+   "now": 1790000010,
+   "options": {
+    "htm": "GET",
+    "htu": "https://seller.example.com/weather",
+    "accessToken": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+    "maxAge": 60
+   },
+   "proof": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImRwb3Arand0IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiUlAyOVg3eGlrZnFTWW9mSEdKaHlpX3VQVzlzV1BJTkxHMExsRlNic2czYyIsInkiOiJjVWI2NW92dUJmYnp5NWdWcW9ZYkRKMXhOUHJxeGZ1MVNNbVotQ1RVUU1BIiwiZCI6IkFBQUEifX0.eyJqdGkiOiJnYXAtZHBvcC0wMDAxIiwiaHRtIjoiR0VUIiwiaHR1IjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20vd2VhdGhlciIsImlhdCI6MTc5MDAwMDAwMCwiYXRoIjoiNWVwTmZjaTBaaEhlWE94Y2RYcjBWRUZJSnNnZ3BnMVZHeVFCREZoaWdLQSJ9.YWqYqh3OtCb5-W4HXuWHvN9iV0gpQUugVRj26JwIi8MLIfBkjHWGaJF8pjmn_l9Q_q7Glsa66JOsedehZEXHqQ",
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "id": "D08",
+   "name": "proof: alg none",
+   "rule": "unsecured proofs are refused",
+   "ground": "RFC 8725 section 3.2",
+   "now": 1790000010,
+   "options": {
+    "htm": "GET",
+    "htu": "https://seller.example.com/weather",
+    "accessToken": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+    "maxAge": 60
+   },
+   "proof": "eyJhbGciOiJub25lIiwidHlwIjoiZHBvcCtqd3QiLCJqd2siOnsia3R5IjoiRUMiLCJjcnYiOiJQLTI1NiIsIngiOiJSUDI5WDd4aWtmcVNZb2ZIR0poeWlfdVBXOXNXUElOTEcwTGxGU2JzZzNjIiwieSI6ImNVYjY1b3Z1QmZienk1Z1Zxb1liREoxeE5QcnF4ZnUxU01tWi1DVFVRTUEifX0.eyJqdGkiOiJnYXAtZHBvcC0wMDAxIiwiaHRtIjoiR0VUIiwiaHR1IjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20vd2VhdGhlciIsImlhdCI6MTc5MDAwMDAwMCwiYXRoIjoiNWVwTmZjaTBaaEhlWE94Y2RYcjBWRUZJSnNnZ3BnMVZHeVFCREZoaWdLQSJ9.",
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "id": "D09",
+   "name": "proof: iat is a string of digits",
+   "rule": "iat is a number",
+   "ground": "RFC 9449 section 4.2 (NumericDate)",
+   "now": 1790000010,
+   "options": {
+    "htm": "GET",
+    "htu": "https://seller.example.com/weather",
+    "accessToken": "eyJhbGciOiJFUzM4NCIsImtpZCI6ImdhcC1zZXJ2aWNlLTEiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJhd3NtcC1hZ2VudHBheS5hbWF6b25hd3MuY29tIiwiYXVkIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20iLCJzdWIiOiIxMjM0NTY3ODkwMTIiLCJwYXltZW50X2lkIjoiZ2FwLXBheS0wMDAxIiwianRpIjoiZ2FwLXBheS0wMDAxIiwicXVvdGVfdG9rZW4iOiJleUpoYkdjaU9pSkZVekkxTmlJc0ltdHBaQ0k2SW1kaGNDMXpaV3hzWlhJdE1TSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnBjM01pT2lKb2RIUndjem92TDNObGJHeGxjaTVsZUdGdGNHeGxMbU52YlNJc0ltRjFaQ0k2SW1GM2N6cHRZWEpyWlhSd2JHRmpaU0lzSW1saGRDSTZNVGM1TURBd01EQXdNQ3dpWlhod0lqb3hOemt3TURBd016QXdMQ0pxZEdraU9pSXdNREF3TURBd01DMHdNREF3TFRRd01EQXRPREF3TUMwd01EQXdNREF3TURBd1lURWlMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUl3TGpFd0lpd2lZM1Z5Y21WdVkza2lPaUpWVTBRaWZTd2ljMk5vWlcxbElqb2laWGhoWTNRaUxDSnVaWFIzYjNKcklqb2lZWGR6T21KaGMyVWlMQ0p3WVhsVWJ5STZJbkJ5YjJRdFoyRndNREF3TURBd01TSXNJbkpsWm1WeVpXNWpaU0k2SWxKRlUwOVZVa05GSWl3aWMyVjBkR3hsYldWdWRDSTZleUp0YjJSbElqb2lhVzF0WldScFlYUmxJaXdpY0hKdlpIVmpkRjlwWkNJNkluQnliMlF0WjJGd01EQXdNREF3TVNKOUxDSmtaWE5qY21sd2RHbHZiaUk2SWxkbFlYUm9aWElpZlEudkxtMmM0X2dTcTFDZTRhdmJfR05rNUZLTjZTQW85bXowT1dBeHd5MTlra0F3WXlrbjkwSHFzWFc1YWlVVE1hLXpjSEFTY25RdTlDNDBNd0p0c2lXY0EiLCJpYXQiOjE3OTAwMDAwMDAsImV4cCI6MTc5MDAwMDMwMCwiY25mIjp7ImprdCI6IkFPRm01WDNFMzFRVmxEWTZnNXNla2RDUVZmWUFBYTJudnoycjlVSEptY1EifX0.k4_vCu_Kk65dQgVhPiLNvUdXxbkr8YYM86awdop8yTH-ZycaUGgbxUuXwXR07DUzKYsJayn_CAIkK7G0uvbf2YxLOiX0iZRWHysXRY5qSux3B2jQ3a1DoHLldCqgSoFh",
+    "maxAge": 60
+   },
+   "proof": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImRwb3Arand0IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiUlAyOVg3eGlrZnFTWW9mSEdKaHlpX3VQVzlzV1BJTkxHMExsRlNic2czYyIsInkiOiJjVWI2NW92dUJmYnp5NWdWcW9ZYkRKMXhOUHJxeGZ1MVNNbVotQ1RVUU1BIn19.eyJqdGkiOiJnYXAtZHBvcC0wMDAxIiwiaHRtIjoiR0VUIiwiaHR1IjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS5jb20vd2VhdGhlciIsImlhdCI6IjE3OTAwMDAwMDAiLCJhdGgiOiI1ZXBOZmNpMFpoSGVYT3hjZFhyMFZFRklKc2dncGcxVkd5UUJERmhpZ0tBIn0.9ruzxSLK5vJBpnAuAsQgwdAq1bRjASOCJ7xEZCHLhVNLWTFAyu5yTm_XijXiRaGx7tGqQa6HmvzLIupDqzYtcQ",
+   "expected": {
+    "error": true
+   }
+  }
+ ]
+}

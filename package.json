@@ -1,0 +1,11 @@
+{
+  "name": "agentic-commerce-quote-check",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Independent second implementation of the AWS Marketplace Agentic Commerce wire rules, run against AWS's shared fixtures.",
+  "scripts": {
+    "test": "node test/aws-fixtures.mjs"
+  }
+}

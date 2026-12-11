@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "node": "v24.22.3",
+  "aws_fixtures_commit": "db190e177249091e041abf35e1b1ecd17eff3606",
+  "fixtures": { "pass": 55, "total": 55 },
+  "gapvectors": { "verifier": 17, "dpop": 10, "total": 27, "ours_match": 27 },
+  "sdks": {
+    "@aws/fiat-extension-for-x402": { "version": "1.0.3", "agree": 26, "total": 27, "differs": ["D09 dpop iat as a string of digits is accepted"] },
+    "fiat-extension-for-x402 (python)": { "version": "1.0.2", "agree": 26, "total": 27, "differs": ["D09 dpop iat as a string of digits is accepted"] }
+  },
+  "mutations": { "total": 31, "caught_by_aws_fixtures": 15, "extra_caught_by_gap_vectors": 12, "survive": 4 },
+  "how": "node test/aws-fixtures.mjs, node test/gaps.mjs, AWS_PKG=... node test/gaps.mjs, python test/gaps_py.py, node test/mutatie.mjs"
+}
