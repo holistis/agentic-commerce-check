@@ -50,5 +50,10 @@ for id_, soort, want, got, naam, ground in rijen:
     ok = got == want
     verschil += 0 if ok else 1
     print(("AGREE    " if ok else "PY-DIFF  ") + f"{id_} {soort:8} verwacht {want:18} Python {got:18} | {naam} [{ground}]")
+if "--json" in sys.argv:  # meting voor de tracker
+    import importlib.metadata as md
+    uit = sys.argv[sys.argv.index("--json") + 1]
+    json.dump({"sdk": "fiat-extension-for-x402", "version": md.version("fiat-extension-for-x402"), "total": len(rijen), "agree": sum(1 for r in rijen if r[2] == r[3]),
+               "differs": [f"{r[0]} {r[4]}" for r in rijen if r[2] != r[3]]}, open(uit, "w", encoding="utf-8"), indent=1)
 print(f"\nRESULTAAT Python: {len(rijen)} gevallen | afwijkend van de verwachting: {verschil}")
 sys.exit(1 if verschil else 0)

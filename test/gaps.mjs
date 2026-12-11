@@ -53,5 +53,11 @@ for (const r of rijen) {
   const stempel = !oursOk ? 'OURS-WRONG' : !theirsOk ? 'AWS-DIFF  ' : 'AGREE     '
   console.log(`${stempel} ${r.id} ${r.soort.padEnd(8)} verwacht ${r.want.padEnd(18)} wij ${r.ours.padEnd(18)} AWS ${String(r.theirs).padEnd(18)} | ${r.naam} [${r.ground}]`)
 }
+const jsonArg = process.argv.indexOf('--json')
+if (jsonArg > 0) {  // meting voor de tracker: welk pakket, welke versie, hoeveel gevallen kloppen met de verwachting
+  const pkg = aws ? JSON.parse(fs.readFileSync(path.join(process.env.AWS_PKG, 'package.json'), 'utf8')) : null
+  const uit = (r) => (aws ? r.theirs : r.ours)
+  fs.writeFileSync(process.argv[jsonArg + 1], JSON.stringify({ sdk: pkg ? pkg.name : 'this implementation', version: pkg ? pkg.version : 'local', total: rijen.length, agree: rijen.filter((r) => uit(r) === r.want).length, differs: rijen.filter((r) => uit(r) !== r.want).map((r) => `${r.id} ${r.naam}`) }, null, 1) + '\n')
+}
 console.log(`\nRESULTAAT: ${rijen.length} gevallen | wij wijken af van de verwachting: ${oursWrong} | AWS wijkt af van de verwachting: ${aws ? awsDiff : 'niet gedraaid'}`)
 process.exit(oursWrong ? 1 : 0)

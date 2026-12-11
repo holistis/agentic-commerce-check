@@ -27,6 +27,10 @@ Cite as: Abdellah Ouadoudi, github.com/holistis, 2026-12-11.
 <!-- claim:mutations total=31 aws=15 gap=12 survive=4 -->
 - Mutation matrix: 31 rule mutations of our implementation. The shared AWS fixtures alone notice 15. Our gap vectors notice 12 more. 4 survive both. For each of those four (missing `kid`, key curve versus algorithm, key `alg` versus token `alg`, signature length) another check still rejects the inputs we tried, so they look redundant for the cases examined; we did not prove semantic equivalence. The shared AWS fixtures contain valid signed examples, so signatures, the quote binding and `ath` are exercised in the passing direction. What they do not contain are negative cases for these rules: a tampered or wrongly signed payment token, quote or DPoP proof, a payment token that carries a different quote, an expired quote, a wrong `ath`, `typ` or missing `jti`, and a private key in the DPoP header. The AWS SDK test suites may cover some of these elsewhere; this only concerns the shared fixture set that other SDKs are meant to consume.
 
+## Tracker
+
+[TRACKER.md](TRACKER.md) records, per published release of the two AWS SDKs, how many of the gap vectors the SDK agrees with. A weekly job (`.github/workflows/tracker.yml`) installs the latest releases, runs the vectors and adds a row only when a version or an outcome changes. The numbers in the Results section above are the 2026-12-11 snapshot; the tracker is the running record. It is a compatibility measurement, not an audit.
+
 ## Test the tester
 
 Four of our own first vectors tested the wrong rule: a quote was signed twice, which produced two different signatures and made the payment-token binding check fire instead of the intended rule. The mutation matrix found this. The expected reason for an expired quote was also wrong at first (`invalid_quote` instead of AWS's documented `quote_expired`); running the published SDKs found that.
@@ -41,6 +45,7 @@ AWS_PKG=<node_modules/@aws/fiat-extension-for-x402> node test/gaps.mjs
 python test/gaps_py.py                   # in a venv with fiat-extension-for-x402 and freezegun
 AWS_FIXTURES=<folder with the AWS fixtures> node test/mutatie.mjs
 node tools/claims.mjs                    # checks the numbers in this README against the evidence files
+node --test test/tracker.test.mjs        # the tracker tool must reject malformed measurements
 ```
 
 ## Not covered

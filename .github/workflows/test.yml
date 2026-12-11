@@ -22,6 +22,8 @@ jobs:
         run: node test/gaps.mjs
       - name: README numbers match the evidence files
         run: node tools/claims.mjs
+      - name: Tracker tool rejects malformed measurements
+        run: node --test test/tracker.test.mjs
       - name: Fetch AWS shared fixtures at the pinned commit (not stored in this repository)
         run: |
           mkdir aws-lokaal

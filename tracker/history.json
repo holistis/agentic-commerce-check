@@ -1,0 +1,21 @@
+[
+ {
+  "date": "2026-12-11",
+  "ts": {
+   "version": "1.0.3",
+   "agree": 26,
+   "total": 27,
+   "differs": [
+    "D09 proof: iat is a string of digits"
+   ]
+  },
+  "py": {
+   "version": "1.0.2",
+   "agree": 26,
+   "total": 27,
+   "differs": [
+    "D09 proof: iat is a string of digits"
+   ]
+  }
+ }
+]

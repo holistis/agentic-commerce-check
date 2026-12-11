@@ -1,0 +1,70 @@
+name: tracker
+
+# Weekly: measure the latest published AWS SDK releases against vectors/gap-vectors.json and record the result in TRACKER.md.
+# The measure job runs code from third-party packages and has read-only rights. The publish job has write rights and runs
+# none of that code: it only validates the two small JSON files from the measure job and writes TRACKER.md and tracker/history.json.
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the latest published AWS SDKs (no install scripts)
+        run: |
+          mkdir /tmp/aws-npm && cd /tmp/aws-npm && npm init -y > /dev/null
+          npm install --ignore-scripts @aws/fiat-extension-for-x402
+          python -m venv /tmp/pyenv
+          /tmp/pyenv/bin/pip install fiat-extension-for-x402 freezegun httpx
+      - name: Run the gap vectors against both SDKs
+        run: |
+          mkdir tracker-out
+          AWS_PKG=/tmp/aws-npm/node_modules/@aws/fiat-extension-for-x402 node test/gaps.mjs --json tracker-out/ts.json || true
+          /tmp/pyenv/bin/python -I test/gaps_py.py --json tracker-out/py.json || true
+          test -s tracker-out/ts.json
+          test -s tracker-out/py.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tracker-out
+          path: tracker-out
+          if-no-files-found: error
+
+  publish:
+    needs: measure
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: tracker-out
+          path: tracker-in
+      - name: Validate and write TRACKER.md
+        run: node tools/tracker.mjs tracker-in
+      - name: Commit when something changed
+        run: |
+          git config user.name "tracker"
+          git config user.email "tracker@users.noreply.github.com"
+          git add TRACKER.md tracker/history.json
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "tracker: record the latest SDK measurement" && git push; fi
