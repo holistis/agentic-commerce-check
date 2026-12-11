@@ -1,4 +1,4 @@
-# agentic-commerce-quote-check
+# agentic-commerce-check
 
 A small, separately written test implementation of selected validation and parsing rules of the AWS Marketplace Agentic Commerce `exact` scheme (quote token, payment token, DPoP proof, price parsing), plus extra test vectors, mostly negative and edge cases, that the shared AWS fixture set does not contain. The implementation (`lib/verify.mjs`) uses only the Node standard library; the test workflow around it needs the AWS packages and, for Python, a venv.
 
