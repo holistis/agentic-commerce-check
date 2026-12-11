@@ -29,6 +29,18 @@ for (const f of FAULTS) {
   })
 }
 
+test('nep-verkoper: een sleutelset achter de betaalmuur krijgt een uitleg die de oorzaak noemt', async () => {
+  const m = await startMock('jwks402')
+  try {
+    const obs = await collect(m.url, { active: false, gapMs: 0 })
+    const { results } = evaluate(obs, {})
+    const j = results.find((r) => r.id === 'J01')
+    assert.equal(j.status, 'WARN')
+    assert.match(j.message, /payment middleware/)
+    assert.match(j.message, /paid routes/)
+  } finally { await m.close() }
+})
+
 test('zonder --active gaan er alleen twee GET-verzoeken en een JWKS-verzoek heen, en de weigerproeven worden overgeslagen', async () => {
   const m = await startMock('clean')
   try {
