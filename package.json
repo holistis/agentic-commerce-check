@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "A separately written test implementation of selected AWS Marketplace Agentic Commerce wire rules, run against AWS shared fixtures.",
+  "description": "A separately written test implementation of selected AWS Marketplace Agentic Commerce wire rules, run against AWS shared fixtures, plus a self-check for sellers.",
   "scripts": {
     "test": "node test/aws-fixtures.mjs"
   }

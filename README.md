@@ -27,6 +27,28 @@ Cite as: Abdellah Ouadoudi, github.com/holistis, 2026-12-11.
 <!-- claim:mutations total=31 aws=15 gap=12 survive=4 -->
 - Mutation matrix: 31 rule mutations of our implementation. The shared AWS fixtures alone notice 15. Our gap vectors notice 12 more. 4 survive both. For each of those four (missing `kid`, key curve versus algorithm, key `alg` versus token `alg`, signature length) another check still rejects the inputs we tried, so they look redundant for the cases examined; we did not prove semantic equivalence. The shared AWS fixtures contain valid signed examples, so signatures, the quote binding and `ath` are exercised in the passing direction. What they do not contain are negative cases for these rules: a tampered or wrongly signed payment token, quote or DPoP proof, a payment token that carries a different quote, an expired quote, a wrong `ath`, `typ` or missing `jti`, and a private key in the DPoP header. The AWS SDK test suites may cover some of these elsewhere; this only concerns the shared fixture set that other SDKs are meant to consume.
 
+## Seller self-check
+
+`tools/seller-check.mjs` looks at an Agentic Commerce seller from the outside, before the listing is submitted. It reads the answer to an unpaid request (status, payment requirements, quote token), checks the quote against the rules in the AWS SDK README and the shared fixtures, and checks the seller's public key set. With `--active` it also sends three refusal probes: a HEAD request, a garbage payment header, and a payment token signed by a throwaway key (nothing is paid). A seller that lets one of these through is not checking payments.
+
+```
+node tools/seller-check.mjs --url https://api.example.com/weather --confirm-own-endpoint
+node tools/seller-check.mjs --url https://api.example.com/weather --confirm-own-endpoint --active --product-id prod-xxxx
+node tools/seller-check.mjs --url https://api.example.com/weather --from-file saved.json    # judges a saved answer, no network
+node tools/seller-check.mjs --self-test                                                    # runs the check against a local mock seller with planted faults
+```
+
+Use it only on an endpoint you operate or may test in writing. Without `--active` it sends two unpaid GET requests and one request for the JWKS; `--active` adds a HEAD request, one request with a garbage payment header and one with the throwaway-key token. It follows no redirects, stops an answer after 10 seconds or 256 KB, never fetches an address that comes out of an answer, and refuses a public key file that holds private key fields. A quote signed with a KMS key has no JWKS: export the public key as a JWK and pass `--public-jwk`. The tool looks for the key set at `/.well-known/jwks.json` on the origin it checks; if yours lives elsewhere, pass the full address with `--jwks-url` (on another origin this needs `--confirm-own-endpoint` as well). Your server will log the probes, and the x402 library logs a warning for the garbage header.
+
+Every line of the report is PASS, FAIL, WARN or SKIP, with the rule and where the rule comes from. FAIL is used where the AWS SDK README or the AWS fixtures state the rule, or where it follows from the signature and format rules. WARN is used for SDK behaviour that another correct implementation could differ from, for a heuristic of this tool, and for something the tool could not read. SKIP means the check could not run; the report says so loudly when that leaves the quote signature unverified. The exit code is 1 on any FAIL. Every entry in `accepts` with scheme exact on network aws:base is checked, not only the first.
+
+<!-- claim:sellercheck checks=39 cases=58 mutations=66 caught=66 -->
+- Tested against a mock seller: 39 checks, 58 cases (correct sellers and planted faults, each fault has to show up at its own check). Each check was also weakened, one by one and in two ways (it always passes, or a FAIL becomes a WARN): 66 weakenings, and 66 of them turn a test red.
+<!-- claim:reference sdk=1.0.3 core=2.34.0 middleware=2.34.0 express=5.3.0 fail=0 warn=0 pass=39 -->
+- Tested against a real seller built with the published AWS SDK (`@aws/fiat-extension-for-x402` 1.0.3, `@x402/core` 2.34.0, `@x402/express` 2.34.0, express 5.3.0, throwaway P-384 key, run on 127.0.0.1 by `test/reference-seller.mjs`): 0 FAIL, 0 WARN, 39 PASS, so a correct seller is not turned away. The forged payment token was refused with `invalid_payment`.
+
+What this does not tell you: the checks come from the AWS SDK README, the shared fixtures and one SDK-built seller. We do not know what AWS looks at when it reviews a listing, so passing here is not a promise of approval. Quote signatures are verified for ES256, ES384, ES512 and RS256 keys. Not covered: replay protection of payment ids and DPoP proofs, the facilitator and settlement calls, key custody and rotation, proxy and host handling, throttling, and the Marketplace listing itself.
+
 ## Tracker
 
 [TRACKER.md](TRACKER.md) records, per published release of the two AWS SDKs, how many of the gap vectors the SDK agrees with. A weekly job (`.github/workflows/tracker.yml`) installs the latest releases, runs the vectors and adds a row only when a version or an outcome changes. The numbers in the Results section above are the 2026-12-11 snapshot; the tracker is the running record. It is a compatibility measurement, not an audit.
@@ -46,6 +68,10 @@ python test/gaps_py.py                   # in a venv with fiat-extension-for-x40
 AWS_FIXTURES=<folder with the AWS fixtures> node test/mutatie.mjs
 node tools/claims.mjs                    # checks the numbers in this README against the evidence files
 node --test test/tracker.test.mjs        # the tracker tool must reject malformed measurements
+node --test test/seller-check.test.mjs   # the seller self-check against a mock seller with planted faults
+node tools/seller-check.mjs --self-test
+AWS_SELLER_DEPS=<folder with node_modules holding the four pinned packages> node test/reference-seller.mjs
+node test/seller-mutatie.mjs             # weakens every self-check rule in turn, each weakening must turn a test red
 ```
 
 ## Not covered

@@ -34,3 +34,16 @@ jobs:
         run: AWS_FIXTURES="$PWD/aws-lokaal" node test/aws-fixtures.mjs
       - name: Mutation matrix
         run: AWS_FIXTURES="$PWD/aws-lokaal" MUT_TMP=/tmp/x402-mutatie node test/mutatie.mjs
+      - name: Seller self-check against the mock seller and its planted faults
+        run: |
+          node --test test/seller-check.test.mjs
+          node tools/seller-check.mjs --self-test
+      - name: Install the pinned AWS SDK seller dependencies
+        run: |
+          mkdir /tmp/ref && cd /tmp/ref && npm init -y > /dev/null
+          npm install --ignore-scripts @aws/fiat-extension-for-x402@1.0.3 @x402/core@2.34.0 @x402/express@2.34.0 express@5.3.0
+      - name: A seller built with the AWS SDK passes the self-check
+        run: AWS_SELLER_DEPS=/tmp/ref node test/reference-seller.mjs
+      - name: Weaken every self-check rule, each weakening must turn a test red
+        if: matrix.node == 24
+        run: node test/seller-mutatie.mjs
