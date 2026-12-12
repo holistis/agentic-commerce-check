@@ -199,3 +199,12 @@ test('de resultatenpoort werkt ook als de map een spatie en een niet-ASCII teken
     assert.equal(r.status, 0, r.stdout + r.stderr); assert.match(r.stdout, /GROEN/)
   } finally { fs.rmSync(path.dirname(dir), { recursive: true, force: true }) }
 })
+
+test('de documentatie noemt altijd de vaste versie van het pakket: een npx-opdracht zonder die versie draait wat er op dat moment in main staat', () => {
+  for (const f of ['README.md', 'skills/agentic-commerce-check/SKILL.md']) {
+    const t = fs.readFileSync(path.join(ROOT, f), 'utf8')
+    const alle = [...t.matchAll(/github:holistis\/agentic-commerce-check(#[^\s"`]*)?/g)]
+    assert.ok(alle.length >= 3, `${f} noemt de opdrachten met npx`)
+    for (const m of alle) assert.equal(m[1], '#v' + pkg.version, `${f}: ${m[0]}`)
+  }
+})
