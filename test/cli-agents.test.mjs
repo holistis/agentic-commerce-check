@@ -182,7 +182,9 @@ test('de lijst met bestanden in het pakket bevat alles wat de code inlaadt en ge
       assert.ok(lijst.has(doel), `${f} laadt ${doel} in dat niet in het pakket zit`)
     }
   }
-  assert.equal(pkg.private, true, 'private blijft aan tot de koning uitdrukkelijk publiceert')
+  assert.notEqual(pkg.private, true, 'het pakket is niet meer privé: de publicatiewerkstroom weigert anders')
+  assert.equal(pkg.publishConfig.access, 'public')
+  assert.ok(fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8').includes('npx agentic-commerce-check'), 'de README noemt hoe je het met npx start')
 })
 test('de licentie in package.json komt overeen met het LICENSE-bestand', () => {
   assert.equal(pkg.license, 'MIT'); assert.match(fs.readFileSync(path.join(ROOT, 'LICENSE'), 'utf8'), /MIT License/)

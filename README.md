@@ -29,12 +29,12 @@ Cite as: Abdellah Ouadoudi, github.com/holistis, 2026-12-11.
 
 ## Seller self-check
 
-`tools/seller-check.mjs` looks at an Agentic Commerce seller from the outside, before the listing is submitted. It reads the answer to an unpaid request (status, payment requirements, quote token), checks the quote against the rules in the AWS SDK README and the shared fixtures, and checks the seller's public key set. With `--active` it also sends three refusal probes: a HEAD request, a garbage payment header, and a payment token signed by a throwaway key (nothing is paid). A seller that lets one of these through is not checking payments.
+`tools/seller-check.mjs` (the command `agentic-commerce-check` after `npx`) looks at an Agentic Commerce seller from the outside, before the listing is submitted. It reads the answer to an unpaid request (status, payment requirements, quote token), checks the quote against the rules in the AWS SDK README and the shared fixtures, and checks the seller's public key set. With `--active` it also sends three refusal probes: a HEAD request, a garbage payment header, and a payment token signed by a throwaway key (nothing is paid). A seller that lets one of these through is not checking payments.
 
 ```
-node tools/seller-check.mjs --url https://api.example.com/weather --confirm-own-endpoint
-node tools/seller-check.mjs --url https://api.example.com/weather --confirm-own-endpoint --active --product-id prod-xxxx
-node tools/seller-check.mjs --url https://api.example.com/weather --from-file saved.json    # judges a saved answer, no network
+npx agentic-commerce-check --url https://api.example.com/weather --confirm-own-endpoint
+npx agentic-commerce-check --url https://api.example.com/weather --confirm-own-endpoint --active --product-id prod-xxxx
+npx agentic-commerce-check --url https://api.example.com/weather --from-file saved.json    # judges a saved answer, no network
 node tools/seller-check.mjs --self-test                                                    # runs the check against a local mock seller with planted faults
 ```
 
@@ -60,10 +60,10 @@ The report ends with the six seller failures that the troubleshooting page of th
 
 - `--json -` prints one JSON document on standard output (results, summary, key facts and the six states). Exit code 0 means no FAIL, 1 at least one FAIL, 2 wrong use, and nothing is sent in that case.
 - `skills/agentic-commerce-check/SKILL.md` is written for coding agents: when to run the check, what to ask the user first, how to read the result.
-- `tools/mcp-server.mjs` is an MCP server (standard input and output, no dependencies) with one tool, `check_seller`. Configure it in an MCP client with the path of your clone:
+- `tools/mcp-server.mjs` is an MCP server (standard input and output, no dependencies) with one tool, `check_seller`. Configure it in an MCP client (no install, npx fetches the package):
 
 ```json
-{ "mcpServers": { "agentic-commerce-check": { "command": "node", "args": ["/path/to/agentic-commerce-check/tools/mcp-server.mjs"], "env": { "AGENTIC_COMMERCE_CHECK_HOSTS": "api.example.com,localhost:3000" } } } }
+{ "mcpServers": { "agentic-commerce-check": { "command": "npx", "args": ["-y", "-p", "agentic-commerce-check", "agentic-commerce-check-mcp"], "env": { "AGENTIC_COMMERCE_CHECK_HOSTS": "api.example.com,localhost:3000" } } } }
 ```
 
 Because an AI assistant can be given an address by someone else, both the command line and the MCP tool refuse addresses on a private network (also when a name points to one at the moment of connecting), accept plain http only for localhost, follow no redirects and stop an answer at 10 seconds or 256 KB. The MCP tool only checks addresses that YOU list in the setting `AGENTIC_COMMERCE_CHECK_HOSTS` of the MCP client (comma separated, `host` for the standard port or `host:port`); an assistant cannot change that list, and with no list the tool does nothing. On top of that it needs `confirm_own_endpoint` set to true for every address, accepts a key set only on the same origin as the checked address, allows at most 5 checks per hour on one host and 20 per hour in total, refuses a public key file that holds private fields, and has no argument to lift any of this. Text copied from the answer of a seller is kept short, printable and labelled as data (`got:`), because an assistant might otherwise read it as an instruction. On the command line `--allow-private-address` lets you check a staging server on your own network (10.x, 172.16-31.x, 192.168.x, 100.64.x, fc00::/7, over https); link-local addresses such as the cloud metadata address 169.254.169.254, multicast and reserved addresses stay closed. Nothing but JSON-RPC is written to standard output. A whole check takes at most about 40 seconds and stops at the first request that gets no answer, so a silent seller does not hold an assistant up. Node.js trusts its own list of certificate authorities: for a staging server with a company certificate set `NODE_EXTRA_CA_CERTS` to the file of that authority. The format of a saved answer for `--from-file` is in `--help`.

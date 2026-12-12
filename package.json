@@ -1,7 +1,6 @@
 {
   "name": "agentic-commerce-check",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "license": "MIT",
   "description": "A separately written test implementation of selected AWS Marketplace Agentic Commerce wire rules, run against AWS shared fixtures, plus a self-check for sellers that people and AI agents can run.",
@@ -23,6 +22,9 @@
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20"
   },
