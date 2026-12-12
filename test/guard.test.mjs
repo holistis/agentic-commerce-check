@@ -135,6 +135,7 @@ test('de user-agent en eigen kopteksten worden meegestuurd', async () => {
   } finally { await close(s) }
 })
 
+// De naamopzoeking in deze proeven antwoordt asynchroon (setImmediate) zoals een echte opzoeking; een synchroon antwoord laat een mislukte verbinding ontstaan voor de foutafhandeling klaar staat, en dat gebeurt alleen in de proef.
 // --allow-private-address opent alleen de netwerken van een organisatie, nooit link-local (cloud-metadata), multicast of gereserveerde adressen
 const ORG = [['10.0.0.1', true], ['10.255.255.255', true], ['172.16.0.1', true], ['172.31.255.255', true], ['172.32.0.1', false], ['172.15.255.255', false], ['192.168.0.1', true], ['192.169.0.1', false], ['100.64.0.1', true], ['100.127.255.255', true], ['100.128.0.1', false],
   ['fc00::1', true], ['fd12:3456::1', true], ['fe80::1', false], ['::ffff:10.0.0.1', true], ['::ffff:169.254.169.254', false], ['::ffff:192.168.1.1', true], ['169.254.169.254', false], ['169.254.0.1', false], ['224.0.0.1', false], ['240.0.0.1', false], ['0.0.0.0', false],
@@ -143,7 +144,7 @@ for (const [ip, wil] of ORG) test(`netwerk van een organisatie? ${ip} is ${wil}`
 
 for (const [ip, naam] of [['10.0.0.7', 'RFC 1918'], ['192.168.1.9', 'RFC 1918'], ['100.64.1.1', 'gedeeld'], ['fd00::7', 'ULA']]) {
   test(`met toestemming voor privaat wordt ${ip} (${naam}) wel geprobeerd en niet geweigerd`, async () => {
-    const m = mock.method(dns, 'lookup', (host, opts, cb) => { if (typeof opts === 'function') cb = opts; const fam = ip.includes(':') ? 6 : 4; cb(null, opts && opts.all ? [{ address: ip, family: fam }] : ip, fam) })
+    const m = mock.method(dns, 'lookup', (host, opts, cb) => { if (typeof opts === 'function') cb = opts; const fam = ip.includes(':') ? 6 : 4; setImmediate(() => cb(null, opts && opts.all ? [{ address: ip, family: fam }] : ip, fam)) })
     try {
       const zonder = await requestGuarded('http://staging.test:9/x', { timeoutMs: 400 })
       assert.match(zonder.error, /not allowed/, 'zonder toestemming geweigerd')
@@ -157,7 +158,7 @@ for (const ip of ['169.254.169.254', '169.254.1.1', 'fe80::1', '224.0.0.1', 'ff0
     const lit = ip.includes(':') ? `http://[${ip}]:9/x` : `http://${ip}:9/x`
     const a = await requestGuarded(lit, { allowPrivate: true, timeoutMs: 400 })
     assert.match(a.error, /not allowed/, 'adres als letterlijk IP')
-    const m = mock.method(dns, 'lookup', (host, opts, cb) => { if (typeof opts === 'function') cb = opts; const fam = ip.includes(':') ? 6 : 4; cb(null, opts && opts.all ? [{ address: ip, family: fam }] : ip, fam) })
+    const m = mock.method(dns, 'lookup', (host, opts, cb) => { if (typeof opts === 'function') cb = opts; const fam = ip.includes(':') ? 6 : 4; setImmediate(() => cb(null, opts && opts.all ? [{ address: ip, family: fam }] : ip, fam)) })
     try { assert.match((await requestGuarded('http://naam.test:9/x', { allowPrivate: true, timeoutMs: 400 })).error, /not allowed/, 'adres via een naam') } finally { m.mock.restore() }
   })
 }
