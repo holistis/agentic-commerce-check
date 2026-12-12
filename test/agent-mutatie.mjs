@@ -180,6 +180,31 @@ m('opdrachtregel: "jwks": null in een opgeslagen antwoord laat het gereedschap c
 m('opdrachtregel: --version geeft de hulptekst', C, "if (flag('--version')) {", 'if (false) {', CLI)
 eq('opdrachtregel: de vangst voor een onverwachte fout is weg', C, 'try { await main() } catch (e) { stop(', 'try { await main() } catch (e) { throw (', CLI, 'veiligheidsnet: de beoordeling vangt zelf elke uitzondering op (X01) en geen bekende invoer bereikt deze vangst meer')
 
+// signaalmeter
+const SIG = ['signals.test.mjs']
+const SG = 'tools/signals.mjs'
+m('signalen: een @naam in een titel blijft staan (iemand krijgt een melding)', SG, ".replace(/@/g, '(at)')", ".replace(/@/g, '@')", SIG)
+m('signalen: #123 in een titel blijft een verwijzing', SG, ".replace(/#(?=[0-9])/g, 'nr ')", ".replace(/#(?=[0-9])/g, '#')", SIG)
+m('signalen: opmaaktekens in een titel blijven staan', SG, ".replace(/[^A-Za-z0-9 .,:;'()\\/_+=-]/g, ' ')", '', SIG)
+m('signalen: een vreemd type als titel geeft een uitzondering', SG, "typeof t === 'string' ? t : typeof t === 'number' ? String(t) : ''", 'String(t)', SIG)
+m('signalen: de vereiste termen worden niet meer gecontroleerd (ruis telt mee)', SG, 'if (vereist && !bevat(i, vereist.termen, vereist.ook)) continue', '', SIG)
+m('signalen: elke tekst bevat de termen', SG, 'return termen.some((x) => t.includes(x)) && (!ook || t.includes(ook))', 'return true', SIG)
+m('signalen: onze eigen reacties tellen mee als reactie van anderen', SG, "&& x.user.login.toLowerCase() !== EIGEN_GEBRUIKER).length", ').length', SIG)
+m('signalen: een vervalst adres wordt doorgelaten', SG, 'URL_ISSUE.test(i.url) && i.url.split', 'true && i.url.split', SIG)
+m('signalen: een al gezien bericht telt weer als nieuw', SG, 'const vermeldingen = m.vermeldingen.filter((i) => !(z.items || []).includes(i.url))', 'const vermeldingen = m.vermeldingen.filter((i) => true)', SIG)
+m('signalen: een statuswijziging van onze berichten telt niet', SG, '|| v.staat !== oud.staat :', ':', SIG)
+m('signalen: de lijst van gezien berichten groeit onbegrensd', SG, '.slice(-2000)', '', SIG)
+m('signalen: er komt ook een melding als er niets nieuws is', SG, "const body = nieuw.nieuw ? issueTekst(nieuw, m) : ''", 'const body = issueTekst(nieuw, m)', SIG)
+m('signalen: dezelfde datum geeft een dubbele rij', SG, 'filter((r) => r.datum !== m.datum)', 'filter(() => true)', SIG)
+m('signalen: een omleiding wordt gevolgd', SG, "redirect: 'error'", "redirect: 'follow'", SIG)
+m('signalen: het GitHub-token gaat ook naar npm', SG, "last-week/@aws/fiat-extension-for-x402', { fetchImpl })", "last-week/@aws/fiat-extension-for-x402', { fetchImpl, token })", SIG)
+m('signalen: een pad met .. wordt getoond', SG, "|| pad.includes('..')) continue", ') continue', SIG)
+m('signalen: de lijst van bekende bouwers groeit onbegrensd', SG, '.slice(-500)', '', SIG)
+m('signalen: een lijst mag onbegrensd groeien', SG, 'const MAX = 40', 'const MAX = 4000', SIG)
+m('signalen: een naam of pad dat een lijst is komt door de controle van de bouwers', SG, "typeof a.repo === 'string' && typeof a.pad === 'string' && ", '', SIG)
+m('signalen: een repo of adres dat een lijst is komt door de controle van de meldingen', SG, "typeof i.repo === 'string' && typeof i.url === 'string' && ", '', SIG)
+
+
 // alle ankers moeten precies een keer in hun bestand staan
 const orig = {}
 const slecht = []

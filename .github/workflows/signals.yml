@@ -1,0 +1,67 @@
+name: signals
+
+# Weekly: count, from public sources only, whether there is demand for the seller self-check (public projects that build with the AWS SDK, public mentions and problem reports,
+# comments by others on our two posts, npm and PyPI downloads). Nobody is contacted. The measure job only reads public data with a read-only token and runs no downloaded code.
+# The publish job writes SIGNALS.md and signals/history.json and opens an issue when something new appeared; it validates the measurement strictly (tools/signals.mjs) and runs no third-party code.
+
+on:
+  schedule:
+    - cron: '11 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Measure from public sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/signals.mjs measure signals-out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: signals-out
+          path: signals-out/hits.json
+          if-no-files-found: error
+
+  publish:
+    needs: measure
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: signals-out
+          path: signals-in
+      - name: Validate the measurement, update SIGNALS.md and the history
+        id: signalen
+        run: node tools/signals.mjs publish signals-in
+      - name: Commit when something changed
+        run: |
+          git config user.name "signals"
+          git config user.email "signals@users.noreply.github.com"
+          git add SIGNALS.md signals/history.json
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "signals: record the weekly measurement" && git push; fi
+      - name: Open an issue when something new appeared
+        if: steps.signalen.outputs.status == 'new'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create signals --color 0E8A16 --description "weekly demand signals" 2>/dev/null || true
+          gh issue create --title "Weekly signals: something new" --label signals --body-file signals-in/issue-body.md
