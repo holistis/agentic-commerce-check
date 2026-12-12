@@ -1,15 +1,22 @@
 // Resultatenpoort: de getallen in README.md moeten gelijk zijn aan het bewijs (evidence/*.json en vectors/gap-vectors.json). Rood bij elk verschil.
 import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { FAULTS } from '../lib/mockseller.mjs'
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..')
+const ROOT = path.resolve(path.dirname(fileURLToPath(new URL(import.meta.url))), '..')
 const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8')
 const ev = JSON.parse(fs.readFileSync(path.join(ROOT, 'evidence', '2026-12-11-run.json'), 'utf8'))
 const vec = JSON.parse(fs.readFileSync(path.join(ROOT, 'vectors', 'gap-vectors.json'), 'utf8'))
 const claims = [...readme.matchAll(/<!-- claim:(\w+) ([^>]*?) -->/g)].map((m) => ({ naam: m[1], waarden: Object.fromEntries(m[2].trim().split(/\s+/).map((kv) => kv.split('='))) }))
 const sm = JSON.parse(fs.readFileSync(path.join(ROOT, 'evidence', 'seller-mutation.json'), 'utf8'))
+const am = JSON.parse(fs.readFileSync(path.join(ROOT, 'evidence', 'agent-mutation.json'), 'utf8'))
+// het bewijs mag nooit meer verzwakkingen noemen dan er in de mutatieproef staan
+const agentBron = fs.readFileSync(path.join(ROOT, 'test', 'agent-mutatie.mjs'), 'utf8')
+const agentLijst = (agentBron.match(/^m\('/gm) || []).length
+const agentGelijk = (agentBron.match(/^eq\('/gm) || []).length
 const rf = JSON.parse(fs.readFileSync(path.join(ROOT, 'evidence', 'reference-seller.json'), 'utf8'))
+const rp = JSON.parse(fs.readFileSync(path.join(ROOT, 'evidence', 'reference-seller-py.json'), 'utf8'))
 const checkIds = new Set([...fs.readFileSync(path.join(ROOT, 'lib', 'sellercheck.mjs'), 'utf8').matchAll(/ck\('([A-Z]\d\d)',/g)].map((m) => m[1]))
 const sdk = ev.sdks['@aws/fiat-extension-for-x402'], py = ev.sdks['fiat-extension-for-x402 (python)']
 const verwacht = {
@@ -17,7 +24,9 @@ const verwacht = {
   gapvectors: { total: vec.verifier.length + vec.dpop.length },
   sdks: { ts: sdk.agree, py: py.agree, total: sdk.total },
   sellercheck: { checks: checkIds.size, cases: FAULTS.length, mutations: sm.mutations, caught: sm.caught },
+  agentmutation: { mutations: agentLijst === am.mutations ? am.mutations : `${am.mutations} (bewijs) tegen ${agentLijst} (proef)`, caught: am.caught, equivalent: agentGelijk === am.equivalent ? am.equivalent : `${am.equivalent} (bewijs) tegen ${agentGelijk} (proef)` },
   reference: { sdk: rf.sdk, core: rf.core, middleware: rf.middleware, express: rf.express, fail: rf.fail, warn: rf.warn, pass: rf.pass },
+  referencepy: { sdk: rp.sdk, x402: rp.x402, fastapi: rp.fastapi, uvicorn: rp.uvicorn, fail: rp.fail, warn: rp.warn, pass: rp.pass },
   mutations: { total: ev.mutations.total, aws: ev.mutations.caught_by_aws_fixtures, gap: ev.mutations.extra_caught_by_gap_vectors, survive: ev.mutations.survive },
 }
 let fouten = 0

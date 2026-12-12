@@ -2,11 +2,12 @@
 // Uitkomst per geval: AGREE (verwachting, wij en AWS gelijk), OURS-WRONG (ons verschil met de verwachting), AWS-DIFF (AWS wijkt van de verwachting af: kandidaat-bevinding, eerst controleren en stil melden).
 // Gebruik: AWS_PKG=<pad naar node_modules/@aws/fiat-extension-for-x402> node test/gaps.mjs
 import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { verifyPayment, verifyDpop } from '../lib/verify.mjs'
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..')
+const ROOT = path.resolve(path.dirname(fileURLToPath(new URL(import.meta.url))), '..')
 const vec = JSON.parse(fs.readFileSync(path.join(ROOT, 'vectors', 'gap-vectors.json'), 'utf8'))
 let aws = null
 if (process.env.AWS_PKG) aws = await import(pathToFileURL(path.join(process.env.AWS_PKG, 'dist', 'index.js')).href)

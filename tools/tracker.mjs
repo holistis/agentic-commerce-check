@@ -1,9 +1,10 @@
 // Voegt de metingen van de laatste run (tracker/ts.json en tracker/py.json) samen met de geschiedenis en schrijft TRACKER.md.
 // Weigert alles wat niet precies de verwachte vorm heeft (de metingen komen uit een taak die code van derden draait). Gebruik: node tools/tracker.mjs [map met ts.json en py.json]
 import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
-const ROOT = process.env.TRACKER_ROOT ? path.resolve(process.env.TRACKER_ROOT) : path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..')  // TRACKER_ROOT alleen voor de proeven
+const ROOT = process.env.TRACKER_ROOT ? path.resolve(process.env.TRACKER_ROOT) : path.resolve(path.dirname(fileURLToPath(new URL(import.meta.url))), '..')  // TRACKER_ROOT alleen voor de proeven
 const DIR = path.resolve(process.argv[2] || path.join(ROOT, 'tracker'))
 const stop = (m) => { console.log('STOP:', m); process.exit(2) }
 

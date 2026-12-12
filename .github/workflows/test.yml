@@ -14,8 +14,10 @@ jobs:
       matrix:
         node: [20, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ matrix.node }}
       - name: Gap vectors against our implementation
@@ -44,6 +46,18 @@ jobs:
           npm install --ignore-scripts @aws/fiat-extension-for-x402@1.0.3 @x402/core@2.34.0 @x402/express@2.34.0 express@5.3.0
       - name: A seller built with the AWS SDK passes the self-check
         run: AWS_SELLER_DEPS=/tmp/ref node test/reference-seller.mjs
+      - name: A seller built with the AWS Python SDK passes the self-check
+        run: |
+          python3 -m venv /tmp/pyref
+          /tmp/pyref/bin/pip install --quiet fiat-extension-for-x402==1.0.2 "x402[fastapi]==2.31.0" fastapi==0.168.0 uvicorn==0.56.0
+          AWS_SELLER_PY=/tmp/pyref/bin/python node test/reference-seller-py.mjs
+      - name: Agent parts, address guard, failure diagnosis, normalisation, MCP server, command line, worst cases, drift and documentation tools
+        run: node --test test/guard.test.mjs test/diagnose.test.mjs test/normalise.test.mjs test/mcp.test.mjs test/cli-agents.test.mjs test/fuzz.test.mjs test/drift.test.mjs test/docs-watch.test.mjs test/robust.test.mjs test/workflows.test.mjs test/collect.test.mjs
+      - name: The packed package installs cleanly and runs from an empty folder
+        run: node test/pack-install.mjs
       - name: Weaken every self-check rule, each weakening must turn a test red
         if: matrix.node == 24
         run: node test/seller-mutatie.mjs
+      - name: Weaken every protection of the agent parts, each weakening must turn a test red
+        if: matrix.node == 24
+        run: node test/agent-mutatie.mjs

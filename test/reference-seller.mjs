@@ -51,7 +51,7 @@ try {
   const uitslag = { sdk: versions['@aws/fiat-extension-for-x402'], core: versions['@x402/core'], middleware: versions['@x402/express'], express: versions.express, fail: n.FAIL, warn: n.WARN, pass: n.PASS, skip: n.SKIP }
   const bewijs = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'evidence', 'reference-seller.json')
   if (process.argv.includes('--write')) { if (code === 0) { fs.writeFileSync(bewijs, JSON.stringify(uitslag, null, 1) + '\n'); console.log('bewijs geschreven:', bewijs) } }
-  else if (fs.existsSync(bewijs) && JSON.stringify(JSON.parse(fs.readFileSync(bewijs, 'utf8'))) !== JSON.stringify(uitslag)) { console.log('ROOD: de uitslag verschilt van evidence/reference-seller.json', JSON.stringify(uitslag)); code = 1 }
+  else if (!process.argv.includes('--no-evidence') && fs.existsSync(bewijs) && JSON.stringify(JSON.parse(fs.readFileSync(bewijs, 'utf8'))) !== JSON.stringify(uitslag)) { console.log('ROOD: de uitslag verschilt van evidence/reference-seller.json', JSON.stringify(uitslag)); code = 1 }
   console.log(code === 0 ? 'REFERENCE SELLER: no FAIL, quote signature verified, all three refusal probes passed' : 'REFERENCE SELLER: the self-check disagrees with the AWS SDK seller, look at the lines above')
 } finally { server.closeAllConnections?.(); server.close() }
 process.exit(code)

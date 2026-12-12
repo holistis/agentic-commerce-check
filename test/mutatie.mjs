@@ -2,10 +2,11 @@
 // Per mutatie: GEVANGEN-AWS (de AWS-voorbeelden merken het), GEVANGEN-GAP (alleen onze gap-vectoren merken het), OVERLEEFT (niemand merkt het: gelijkwaardige variant of een gat in beide sets).
 // Gebruik: AWS_FIXTURES=<map met de AWS-bestanden> node test/mutatie.mjs
 import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..')
+const ROOT = path.resolve(path.dirname(fileURLToPath(new URL(import.meta.url))), '..')
 const TMP = process.env.MUT_TMP || path.join(ROOT, '..', 'x402-mutatie-tmp')
 if (!/mutatie/i.test(path.basename(TMP)) || path.resolve(TMP) === ROOT) { console.log('STOP: MUT_TMP moet een eigen wegwerpmap zijn waarvan de naam mutatie bevat (hij wordt gewist)'); process.exit(2) }
 if (process.env.AWS_FIXTURES) process.env.AWS_FIXTURES = path.resolve(process.env.AWS_FIXTURES)  // de proeven draaien in een andere map: een relatief pad zou daar niets vinden
