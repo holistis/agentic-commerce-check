@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-12",
+ "files": [
+  {
+   "url": "https://raw.githubusercontent.com/aws/agent-toolkit-for-aws/main/skills/specialized-skills/aws-marketplace-skills/aws-marketplace-agentic-commerce/SKILL.md",
+   "wat": "AWS agent skill, steps and production settings",
+   "sha256": "cbe78a4f06b239a76499956cb86125d6fbe23c2bbb6dedfedd54919fac65e1ff",
+   "bytes": 17253
+  },
+  {
+   "url": "https://raw.githubusercontent.com/aws/agent-toolkit-for-aws/main/skills/specialized-skills/aws-marketplace-skills/aws-marketplace-agentic-commerce/references/troubleshooting.md",
+   "wat": "AWS agent skill, troubleshooting reference (the six failures)",
+   "sha256": "002c50e3e51d9c725d2781907694f93345879e1fd6aaf397c36c32cf2297f358",
+   "bytes": 3997
+  },
+  {
+   "url": "https://raw.githubusercontent.com/aws/agent-toolkit-for-aws/main/skills/specialized-skills/aws-marketplace-skills/aws-marketplace-agentic-commerce/references/seller-keys.md",
+   "wat": "AWS agent skill, seller quote-signing keys",
+   "sha256": "befd037c298acfa68ebb94b0c36d0d5014a52bed490f078d74598f2917d9c47d",
+   "bytes": 3568
+  },
+  {
+   "url": "https://raw.githubusercontent.com/aws/fiat-extension-for-x402/main/README.md",
+   "wat": "AWS TypeScript SDK README",
+   "sha256": "a5a70adaaba92954d2f75205130f4487bab92b82422a68a04538ab444a6ad90b",
+   "bytes": 24078
+  },
+  {
+   "url": "https://raw.githubusercontent.com/aws/fiat-extension-for-x402-py/main/README.md",
+   "wat": "AWS Python SDK README",
+   "sha256": "395c8d87e900c839acb20355903318d2bd58050ad61d87cd1c6916f38c05d503",
+   "bytes": 16265
+  }
+ ]
+}

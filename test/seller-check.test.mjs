@@ -1,6 +1,7 @@
 // Proeven voor de verkopers-zelfcontrole. Elke opzettelijke fout van de nep-verkoper moet bij zijn eigen regel gemeld worden, de goede verkoper mag niets krijgen.
 // Gebruik: node --test test/seller-check.test.mjs
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import http from 'node:http'
 import { startMock, FAULTS } from '../lib/mockseller.mjs'
@@ -91,7 +92,7 @@ test('een te groot antwoord wordt afgekapt en gemeld', async () => {
 
 test('tekst van de verkoper kan geen stuurtekens in het rapport zetten', () => {
   assert.equal(clean('a\u001b[31mb\u0007\n'), 'a?[31mb??')
-  assert.equal(clean('x'.repeat(500)).length, 100)
+  assert.equal(clean('x'.repeat(500)).length, 60)
 })
 
 test('het vervalste betaaltoken komt niet van de betaaldienst en draagt de quote van de verkoper', async () => {
@@ -164,7 +165,7 @@ import { spawnSync, spawn } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-const CLI = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', 'tools', 'seller-check.mjs')
+const CLI = path.join(path.dirname(fileURLToPath(new URL(import.meta.url))), '..', 'tools', 'seller-check.mjs')
 const cli = (...a) => spawnSync(process.execPath, [CLI, ...a], { encoding: 'utf8', timeout: 60000 })
 // een kindproces dat een server in DIT proces aanspreekt moet asynchroon draaien, anders staat de server stil terwijl het kind wacht
 const cliAsync = (...a) => new Promise((res) => { const p = spawn(process.execPath, [CLI, ...a]); let o = '', e = ''; p.stdout.on('data', (d) => { o += d }); p.stderr.on('data', (d) => { e += d }); p.on('close', (status) => res({ status, stdout: o, stderr: e })) })

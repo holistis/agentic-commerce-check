@@ -1,13 +1,14 @@
 // Proeven voor tools/tracker.mjs, inclusief geplante fouten: de tracker moet slechte invoer weigeren en mag zonder verandering geen nieuwe rij maken.
 // Gebruik: node --test test/tracker.test.mjs
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..')
+const ROOT = path.resolve(path.dirname(fileURLToPath(new URL(import.meta.url))), '..')
 const goed = (extra = {}) => ({ sdk: '@aws/fiat-extension-for-x402', version: '1.0.3', total: 27, agree: 26, differs: ['D09 proof: iat is a string of digits'], ...extra })
 const py = (extra = {}) => ({ sdk: 'fiat-extension-for-x402', version: '1.0.2', total: 27, agree: 26, differs: ['D09 proof: iat is a string of digits'], ...extra })
 

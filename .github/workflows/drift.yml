@@ -1,0 +1,76 @@
+name: drift
+
+# Weekly: build a seller with the LATEST published AWS SDK packages and run the self-check against it. The pinned versions in the normal test run
+# can never notice that AWS changed something; this job does. The measure job runs code from third-party packages and has read-only rights.
+# The report job can write issues and runs none of that code: it only validates two tiny files (tools/drift.mjs) and opens, updates or closes one issue.
+
+on:
+  schedule:
+    - cron: '41 6 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Install the latest published AWS SDK seller packages (no install scripts)
+        run: |
+          mkdir /tmp/ref-latest && cd /tmp/ref-latest && npm init -y > /dev/null
+          npm install --ignore-scripts @aws/fiat-extension-for-x402 @x402/core @x402/express express
+      - name: Run the self-check against a seller built with them
+        run: |
+          mkdir drift-out
+          set +e
+          AWS_SELLER_DEPS=/tmp/ref-latest node test/reference-seller.mjs --no-evidence
+          echo $? > drift-out/exit.txt
+          node -e "const fs=require('fs');const o={};for(const p of ['@aws/fiat-extension-for-x402','@x402/core','@x402/express','express'])o[p]=JSON.parse(fs.readFileSync('/tmp/ref-latest/node_modules/'+p+'/package.json','utf8')).version;fs.writeFileSync('drift-out/versions.json',JSON.stringify(o))"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: drift-out
+          path: |
+            drift-out/exit.txt
+            drift-out/versions.json
+          if-no-files-found: error
+
+  report:
+    needs: measure
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: drift-out
+          path: drift-in
+      - name: Validate the two files and write the text of the message
+        id: drift
+        run: node tools/drift.mjs drift-in
+      - name: Open or update the issue when the check fails, close it when it passes again
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.drift.outputs.status }}
+        run: |
+          gh label create drift --color BFD4F2 --description "weekly check against the latest AWS SDK" 2>/dev/null || true
+          existing=$(gh issue list --label drift --state open --json number --jq '.[0].number // empty')
+          if [ "$STATUS" = "fail" ]; then
+            if [ -n "$existing" ]; then gh issue comment "$existing" --body-file drift-in/body.md
+            else gh issue create --title "Weekly drift check: the self-check disagrees with a seller built with the latest AWS SDK" --label drift --body-file drift-in/body.md; fi
+          elif [ -n "$existing" ]; then gh issue close "$existing" --comment "$(cat drift-in/body.md)"; fi

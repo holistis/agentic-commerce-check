@@ -2,12 +2,13 @@
 // ECDSA-handtekeningen zijn willekeurig: de tokens in het bestand zijn vaste bytes, nooit opnieuw genereren maar een nieuw geval toevoegen (zelfde regel als AWS).
 // Gebruik: node tools/make-gap-vectors.mjs   (schrijft het bestand alleen als het nog niet bestaat, of met --overschrijf)
 import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { derive, signJwt, rawToDer, withSignature, flipLast, merge, kopie } from '../lib/testkit.mjs'
 import { b64u, jwkThumbprint } from '../lib/verify.mjs'
 
-const UIT = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', 'vectors', 'gap-vectors.json')
+const UIT = path.join(path.dirname(fileURLToPath(new URL(import.meta.url))), '..', 'vectors', 'gap-vectors.json')
 if (fs.existsSync(UIT) && !process.argv.includes('--overschrijf')) { console.log('bestaat al, niets gedaan (gebruik --overschrijf om bewust te vervangen)'); process.exit(0) }
 
 const seller = derive('agentic-quote-check/seller/v1', 'P-256')

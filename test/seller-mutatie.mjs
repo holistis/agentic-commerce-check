@@ -3,11 +3,12 @@
 // Een verzwakking moet bovendien geldig zijn: de gewijzigde bron moet nog laden (node --check), anders zegt "de proef werd rood" niets, want dan viel alleen de bron om.
 // Gebruik: node test/seller-mutatie.mjs [--write]   (uitkomst: gevangen of OVERLEEFT per regel; exitcode 1 bij een overlevende. --write schrijft evidence/seller-mutation.json, zonder --write wordt de uitslag met dat bewijs vergeleken)
 import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import os from 'node:os'
 import path from 'node:path'
 import { spawn, spawnSync } from 'node:child_process'
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..')
+const ROOT = path.resolve(path.dirname(fileURLToPath(new URL(import.meta.url))), '..')
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'seller-mutatie-'))
 if (!path.basename(TMP).includes('mutatie')) throw new Error('tijdelijke map heeft niet de verwachte naam')
 const WORKERS = Math.max(1, Math.min(4, os.cpus().length))

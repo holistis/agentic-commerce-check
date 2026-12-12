@@ -1,0 +1,46 @@
+name: docs-watch
+
+# Weekly: the rules of the seller self-check follow the AWS SDK READMEs and the AWS agent skill. When one of those texts changes, a rule may have become too strict
+# or too loose without any test noticing. This job only downloads five text files (https://raw.githubusercontent.com, nothing is executed), compares their fingerprints with
+# tracker/docs-baseline.json and opens an issue with fixed text when one changed. It closes the issue when the baseline was accepted again.
+
+on:
+  schedule:
+    - cron: '23 6 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Compare the fingerprints
+        id: docs
+        run: |
+          set +e
+          node tools/docs-watch.mjs --github-output
+          code=$?
+          # 0 same, 3 changed, 4 a source could not be reached (no issue then): all fine for this step; anything else is a real error
+          [ "$code" -eq 0 ] || [ "$code" -eq 3 ] || [ "$code" -eq 4 ]
+      - name: Open or update the issue when a source changed, close it when the baseline is accepted
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.docs.outputs.status }}
+        run: |
+          gh label create docs-changed --color FBCA04 --description "AWS documentation behind a rule changed" 2>/dev/null || true
+          existing=$(gh issue list --label docs-changed --state open --json number --jq '.[0].number // empty')
+          if [ "$STATUS" = "changed" ]; then
+            if [ -n "$existing" ]; then gh issue comment "$existing" --body-file docs-body.md
+            else gh issue create --title "Weekly documentation check: a source of the rules changed" --label docs-changed --body-file docs-body.md; fi
+          elif [ "$STATUS" = "same" ] && [ -n "$existing" ]; then gh issue close "$existing" --comment "The fingerprints match the baseline again."; fi

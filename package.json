@@ -1,11 +1,48 @@
 {
   "name": "agentic-commerce-check",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "A separately written test implementation of selected AWS Marketplace Agentic Commerce wire rules, run against AWS shared fixtures, plus a self-check for sellers.",
+  "description": "A separately written test implementation of selected AWS Marketplace Agentic Commerce wire rules, run against AWS shared fixtures, plus a self-check for sellers that people and AI agents can run.",
+  "bin": {
+    "agentic-commerce-check": "tools/seller-check.mjs",
+    "agentic-commerce-check-mcp": "tools/mcp-server.mjs"
+  },
+  "files": [
+    "lib/diagnose.mjs",
+    "lib/guardnet.mjs",
+    "lib/mockseller.mjs",
+    "lib/sellercheck.mjs",
+    "lib/sellernet.mjs",
+    "lib/testkit.mjs",
+    "lib/verify.mjs",
+    "tools/mcp-server.mjs",
+    "tools/seller-check.mjs",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/holistis/agentic-commerce-check.git"
+  },
+  "homepage": "https://github.com/holistis/agentic-commerce-check#readme",
+  "bugs": {
+    "url": "https://github.com/holistis/agentic-commerce-check/issues"
+  },
+  "keywords": [
+    "x402",
+    "aws-marketplace",
+    "agentic-commerce",
+    "mcp",
+    "seller-check"
+  ],
   "scripts": {
-    "test": "node test/aws-fixtures.mjs"
+    "test": "node test/aws-fixtures.mjs",
+    "test:seller": "node --test test/seller-check.test.mjs test/guard.test.mjs test/diagnose.test.mjs test/mcp.test.mjs test/cli-agents.test.mjs test/robust.test.mjs test/fuzz.test.mjs test/normalise.test.mjs test/drift.test.mjs test/docs-watch.test.mjs test/workflows.test.mjs test/collect.test.mjs"
   }
 }

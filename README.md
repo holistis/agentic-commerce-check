@@ -47,7 +47,29 @@ Every line of the report is PASS, FAIL, WARN or SKIP. A PASS, FAIL or WARN line 
 <!-- claim:reference sdk=1.0.3 core=2.34.0 middleware=2.34.0 express=5.3.0 fail=0 warn=0 pass=39 -->
 - Tested against a real seller built with the published AWS SDK (`@aws/fiat-extension-for-x402` 1.0.3, `@x402/core` 2.34.0, `@x402/express` 2.34.0, express 5.3.0, throwaway P-384 key, run on 127.0.0.1 by `test/reference-seller.mjs`): 0 FAIL, 0 WARN, 39 PASS, so a correct seller is not turned away. The forged payment token was refused with `invalid_payment`.
 
+<!-- claim:referencepy sdk=1.0.2 x402=2.31.0 fastapi=0.168.0 uvicorn=0.56.0 fail=0 warn=0 pass=39 -->
+- Also tested against a seller built with the published Python SDK (`fiat-extension-for-x402` 1.0.2, `x402` 2.31.0, FastAPI 0.168.0, uvicorn 0.56.0, throwaway P-384 key, run on 127.0.0.1 by `test/reference-seller-py.mjs`): 0 FAIL, 0 WARN, 39 PASS. The forged payment token was refused with `invalid_payment`. So the rules fit sellers built with either of the two AWS SDKs.
+
 What this does not tell you: the checks come from the AWS SDK README, the shared fixtures and one SDK-built seller. We do not know what AWS looks at when it reviews a listing, so passing here is not a promise of approval. Quote signatures are verified for ES256, ES384, ES512 and RS256 keys. Not covered: replay protection of payment ids and DPoP proofs, the facilitator and settlement calls, key custody and rotation, proxy and host handling, throttling, and the Marketplace listing itself.
+
+### Known seller failures
+
+The report ends with the six seller failures that the troubleshooting page of the AWS agent skill (`aws-marketplace-agentic-commerce`) lists, each with one of four states: INDICATED (a check points at it, with the fix), NOT INDICATED, NOT CHECKED (the check could not run, for example HEAD needs `--active`) or CANNOT BE SEEN FROM OUTSIDE. The tool sees three completely: the key that signs against the key set that is published, the issuer of the quote, and a HEAD request that runs a paid route. It sees one partly: a 500 on the first 402, where it can show the 500 but not the cause (the usual one is a KMS permission granted on the alias address instead of the key address). Two need a real payment and are always reported as not visible, with what you can check yourself: the URL the server sees behind a proxy, and a payment that can be used twice. All texts in this part are fixed; nothing from the seller's answer is copied into it.
+
+### For AI assistants and coding agents
+
+- `--json -` prints one JSON document on standard output (results, summary, key facts and the six states). Exit code 0 means no FAIL, 1 at least one FAIL, 2 wrong use, and nothing is sent in that case.
+- `skills/agentic-commerce-check/SKILL.md` is written for coding agents: when to run the check, what to ask the user first, how to read the result.
+- `tools/mcp-server.mjs` is an MCP server (standard input and output, no dependencies) with one tool, `check_seller`. Configure it in an MCP client with the path of your clone:
+
+```json
+{ "mcpServers": { "agentic-commerce-check": { "command": "node", "args": ["/path/to/agentic-commerce-check/tools/mcp-server.mjs"], "env": { "AGENTIC_COMMERCE_CHECK_HOSTS": "api.example.com,localhost:3000" } } } }
+```
+
+Because an AI assistant can be given an address by someone else, both the command line and the MCP tool refuse addresses on a private network (also when a name points to one at the moment of connecting), accept plain http only for localhost, follow no redirects and stop an answer at 10 seconds or 256 KB. The MCP tool only checks addresses that YOU list in the setting `AGENTIC_COMMERCE_CHECK_HOSTS` of the MCP client (comma separated, `host` for the standard port or `host:port`); an assistant cannot change that list, and with no list the tool does nothing. On top of that it needs `confirm_own_endpoint` set to true for every address, accepts a key set only on the same origin as the checked address, allows at most 5 checks per hour on one host and 20 per hour in total, refuses a public key file that holds private fields, and has no argument to lift any of this. Text copied from the answer of a seller is kept short, printable and labelled as data (`got:`), because an assistant might otherwise read it as an instruction. On the command line `--allow-private-address` lets you check a staging server on your own network (10.x, 172.16-31.x, 192.168.x, 100.64.x, fc00::/7, over https); link-local addresses such as the cloud metadata address 169.254.169.254, multicast and reserved addresses stay closed. Nothing but JSON-RPC is written to standard output. A whole check takes at most about 40 seconds and stops at the first request that gets no answer, so a silent seller does not hold an assistant up. Node.js trusts its own list of certificate authorities: for a staging server with a company certificate set `NODE_EXTRA_CA_CERTS` to the file of that authority. The format of a saved answer for `--from-file` is in `--help`.
+
+<!-- claim:agentmutation mutations=129 caught=129 equivalent=2 -->
+These parts have their own test the tester run, `test/agent-mutatie.mjs`: it removes or loosens one protection at a time (an address range, the check of the address at the moment of connecting, the list of allowed addresses, the consent, the rate limits, the clean-up of broken answers, each of the six failure states, the key-file refusal, the refusal to overwrite another file, the checks of the weekly drift and documentation watchers) in a copy of the code. 129 weakenings, 129 of them turn a test red; two more weakenings (a memory cap for library callers, and a safety net that nothing reaches any more) change nothing a test can see and are listed apart. Worst-case tests feed the checks random broken answers (fixed seed, in CI), oversized lists and hostile arguments. What is not covered: the flag `--allow-private-address` end to end (it needs a private network), and what the Marketplace review itself looks at.
 
 ## Tracker
 
@@ -70,7 +92,12 @@ node tools/claims.mjs                    # checks the numbers in this README aga
 node --test test/tracker.test.mjs        # the tracker tool must reject malformed measurements
 node --test test/seller-check.test.mjs   # the seller self-check against a mock seller with planted faults
 node tools/seller-check.mjs --self-test
+node --test test/guard.test.mjs test/diagnose.test.mjs test/normalise.test.mjs test/mcp.test.mjs test/cli-agents.test.mjs test/fuzz.test.mjs test/drift.test.mjs
+FUZZ_N=20000 FUZZ_SEED=1 node --test test/fuzz.test.mjs   # a bigger random search, change the seed for a new one
+node test/agent-mutatie.mjs              # weakens every protection of the agent parts, each weakening must turn a test red
+node test/pack-install.mjs               # builds the package, installs it in an empty folder, runs the self-test and the MCP server there
 AWS_SELLER_DEPS=<folder with node_modules holding the four pinned packages> node test/reference-seller.mjs
+AWS_SELLER_PY=<python with fiat-extension-for-x402, x402[fastapi] and uvicorn> node test/reference-seller-py.mjs
 node test/seller-mutatie.mjs             # weakens every self-check rule in turn, each weakening must turn a test red
 ```
 
