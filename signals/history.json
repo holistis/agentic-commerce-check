@@ -1,0 +1,47 @@
+{
+ "rijen": [
+  {
+   "datum": "2026-12-12",
+   "npm": 937,
+   "pypi": 511,
+   "adopters": 2,
+   "vermeldingen": 12,
+   "pijn": 3,
+   "reacties": 0,
+   "ster": 0
+  }
+ ],
+ "gezien": {
+  "adopters": [
+   "MikeyPetrillo/Agent402",
+   "domondi1/inferrail"
+  ],
+  "items": [
+   "https://github.com/aws/agent-toolkit-for-aws/issues/962",
+   "https://github.com/aws/agent-toolkit-for-aws/pull/944",
+   "https://github.com/domondi1/inferrail/pull/252",
+   "https://github.com/MoltyCel/moltrust-api/pull/1073",
+   "https://github.com/aws/agent-toolkit-for-aws/pull/641",
+   "https://github.com/PublicAgents/public-agents/pull/290",
+   "https://github.com/UltravioletaDAO/x402-rs/pull/114",
+   "https://github.com/SELAT-AI/selat-skills/pull/117",
+   "https://github.com/A-Comm-Tech/a-comm-evidence-protocol/issues/60",
+   "https://github.com/SELAT-AI/selat-skills/pull/16",
+   "https://github.com/MikeyPetrillo/Agent402/pull/2086",
+   "https://github.com/MikeyPetrillo/Agent402/pull/2093",
+   "https://github.com/enliven17/talos-stellar/pull/1532",
+   "https://github.com/enliven17/talos-stellar/pull/803",
+   "https://github.com/enliven17/talos-stellar/pull/700"
+  ],
+  "volg": {
+   "aws/fiat-extension-for-x402#70": {
+    "extern": 0,
+    "staat": "open"
+   },
+   "aws/agent-toolkit-for-aws#962": {
+    "extern": 0,
+    "staat": "open"
+   }
+  }
+ }
+}

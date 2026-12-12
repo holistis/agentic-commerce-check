@@ -52,7 +52,7 @@ jobs:
           /tmp/pyref/bin/pip install --quiet fiat-extension-for-x402==1.0.2 "x402[fastapi]==2.31.0" fastapi==0.168.0 uvicorn==0.56.0
           AWS_SELLER_PY=/tmp/pyref/bin/python node test/reference-seller-py.mjs
       - name: Agent parts, address guard, failure diagnosis, normalisation, MCP server, command line, worst cases, drift and documentation tools
-        run: node --test test/guard.test.mjs test/diagnose.test.mjs test/normalise.test.mjs test/mcp.test.mjs test/cli-agents.test.mjs test/fuzz.test.mjs test/drift.test.mjs test/docs-watch.test.mjs test/robust.test.mjs test/workflows.test.mjs test/collect.test.mjs
+        run: node --test test/guard.test.mjs test/diagnose.test.mjs test/normalise.test.mjs test/mcp.test.mjs test/cli-agents.test.mjs test/fuzz.test.mjs test/drift.test.mjs test/docs-watch.test.mjs test/robust.test.mjs test/workflows.test.mjs test/collect.test.mjs test/signals.test.mjs
       - name: The packed package installs cleanly and runs from an empty folder
         run: node test/pack-install.mjs
       - name: Weaken every self-check rule, each weakening must turn a test red

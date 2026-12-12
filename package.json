@@ -43,6 +43,6 @@
   ],
   "scripts": {
     "test": "node test/aws-fixtures.mjs",
-    "test:seller": "node --test test/seller-check.test.mjs test/guard.test.mjs test/diagnose.test.mjs test/mcp.test.mjs test/cli-agents.test.mjs test/robust.test.mjs test/fuzz.test.mjs test/normalise.test.mjs test/drift.test.mjs test/docs-watch.test.mjs test/workflows.test.mjs test/collect.test.mjs"
+    "test:seller": "node --test test/seller-check.test.mjs test/guard.test.mjs test/diagnose.test.mjs test/mcp.test.mjs test/cli-agents.test.mjs test/robust.test.mjs test/fuzz.test.mjs test/normalise.test.mjs test/drift.test.mjs test/docs-watch.test.mjs test/workflows.test.mjs test/collect.test.mjs test/signals.test.mjs"
   }
 }
