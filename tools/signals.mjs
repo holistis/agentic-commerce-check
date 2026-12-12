@@ -46,12 +46,23 @@ export function queries() {
   }
 }
 
-async function haal(url, { fetchImpl = fetch, token, timeoutMs = 15000 } = {}) {
-  try {
-    const res = await fetchImpl(url, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'agentic-commerce-check signals', ...(token ? { authorization: `Bearer ${token}` } : {}) }, redirect: 'error', signal: AbortSignal.timeout(timeoutMs) })
-    if (res.status !== 200) return { fout: `status ${res.status}` }
-    return { json: await res.json() }
-  } catch (e) { return { fout: String((e && e.message) || e).slice(0, 60) } }
+const slaap = (ms) => new Promise((klaar) => setTimeout(klaar, ms))
+const PAUZE_MS = 7000 // GitHub laat hoogstens ongeveer 10 zoekopdrachten in code per minuut toe
+const MAX_WACHT_MS = 65000
+// een afgewezen verzoek wegens te veel verzoeken (429, of 403 met een wachttijd) wordt een keer opnieuw geprobeerd na de wachttijd die GitHub zelf noemt
+async function haal(url, { fetchImpl = fetch, token, timeoutMs = 15000, wacht = slaap } = {}) {
+  for (let poging = 0; poging < 2; poging++) {
+    try {
+      const res = await fetchImpl(url, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'agentic-commerce-check signals', ...(token ? { authorization: `Bearer ${token}` } : {}) }, redirect: 'error', signal: AbortSignal.timeout(timeoutMs) })
+      const kop = (naam) => (res.headers && typeof res.headers.get === 'function' ? res.headers.get(naam) : null)
+      const na = Number(kop('retry-after'))
+      const beperkt = res.status === 429 || (res.status === 403 && (Number.isFinite(na) && na > 0 || kop('x-ratelimit-remaining') === '0'))
+      if (beperkt && poging === 0) { await wacht(Number.isFinite(na) && na > 0 ? Math.min(na * 1000, MAX_WACHT_MS) : 30000); continue }
+      if (res.status !== 200) return { fout: `status ${res.status}${beperkt && Number.isFinite(na) && na > 0 ? ` retry-after ${Math.min(na, 999)}` : ''}` }
+      return { json: await res.json() }
+    } catch (e) { return { fout: String((e && e.message) || e).slice(0, 60) } }
+  }
+  return { fout: 'status 429' }
 }
 
 // GitHub zoekt los (ook op verwante woorden): een resultaat telt alleen als de titel of tekst een van de vereiste exacte termen echt bevat
@@ -87,28 +98,34 @@ export function leesCode(json, uitgesloten = UITGESLOTEN_REPOS) {
   return uit
 }
 
-export async function meet({ fetchImpl = fetch, token } = {}) {
+// een telling uit een bron die niet te lezen was is geen nul maar onbekend: de categorie komt in onleesbaar te staan en de tabel toont n/a
+export const CATEGORIEEN = ['adopters', 'vermeldingen', 'pijn', 'volg']
+export async function meet({ fetchImpl = fetch, token, wacht = slaap } = {}) {
   const q = queries()
-  const o = { datum: new Date().toISOString().slice(0, 10), adopters: [], vermeldingen: [], pijn: [], volg: [], npm: null, pypi: null, ster: null, beperkt: [] }
-  const zoek = async (soort, { naam, q: zoekterm }, map) => {
+  const o = { datum: new Date().toISOString().slice(0, 10), adopters: [], vermeldingen: [], pijn: [], volg: [], npm: null, pypi: null, ster: null, beperkt: [], onleesbaar: [] }
+  const onbekend = (cat) => { if (!o.onleesbaar.includes(cat)) o.onleesbaar.push(cat) }
+  let eerste = true
+  const zoek = async (soort, { naam, q: zoekterm }, map, cat) => {
     const url = `https://api.github.com/search/${soort}?q=${encodeURIComponent(zoekterm)}&per_page=30` + (soort === 'issues' ? '&sort=updated' : '')
-    const r = await haal(url, { fetchImpl, token })
-    if (r.fout) { o.beperkt.push(`${soort}:${naam}:${schoon(r.fout, 20)}`); return [] }
+    if (soort === 'code' && !eerste) await wacht(PAUZE_MS)
+    if (soort === 'code') eerste = false
+    const r = await haal(url, { fetchImpl, token, wacht })
+    if (r.fout) { o.beperkt.push(`${soort}:${naam}:${schoon(r.fout, 30)}`); onbekend(cat); return [] }
     // een antwoord waar de leesfunctie niet mee overweg kan mag de hele meting niet stoppen
-    try { return map(r.json) } catch { o.beperkt.push(`${soort}:${naam}:ongeldig`); return [] }
+    try { return map(r.json) } catch { o.beperkt.push(`${soort}:${naam}:ongeldig`); onbekend(cat); return [] }
   }
   const gezien = new Set()
-  for (const z of q.code) for (const x of await zoek('code', z, leesCode)) { if (!gezien.has(x.repo)) { gezien.add(x.repo); o.adopters.push({ repo: x.repo, pad: x.pad }) } }
+  for (const z of q.code) for (const x of await zoek('code', z, leesCode, 'adopters')) { if (!gezien.has(x.repo)) { gezien.add(x.repo); o.adopters.push({ repo: x.repo, pad: x.pad }) } }
   const urls = new Set()
   // een pijnmelding gaat voor een gewone vermelding: wat onder allebei valt wordt eenmaal geteld, als pijnmelding
-  for (const z of q.pijn) for (const x of await zoek('issues', z, (j) => leesIssues(j, UITGESLOTEN_REPOS, { termen: TERMEN_PIJN, ook: 'x402' }))) if (!urls.has(x.url)) { urls.add(x.url); o.pijn.push(x) }
-  for (const z of q.vermeldingen) for (const x of await zoek('issues', z, (j) => leesIssues(j, UITGESLOTEN_REPOS, { termen: TERMEN_VERMELDING }))) if (!urls.has(x.url)) { urls.add(x.url); o.vermeldingen.push(x) }
+  for (const z of q.pijn) for (const x of await zoek('issues', z, (j) => leesIssues(j, UITGESLOTEN_REPOS, { termen: TERMEN_PIJN, ook: 'x402' }), 'pijn')) if (!urls.has(x.url)) { urls.add(x.url); o.pijn.push(x) }
+  for (const z of q.vermeldingen) for (const x of await zoek('issues', z, (j) => leesIssues(j, UITGESLOTEN_REPOS, { termen: TERMEN_VERMELDING }), 'vermeldingen')) if (!urls.has(x.url)) { urls.add(x.url); o.vermeldingen.push(x) }
   for (const v of VOLG) {
-    const r = await haal(`https://api.github.com/repos/${v.repo}/issues/${v.nummer}`, { fetchImpl, token })
-    if (r.fout) { o.beperkt.push(`volg:${v.nummer}:${schoon(r.fout, 20)}`); continue }
+    const r = await haal(`https://api.github.com/repos/${v.repo}/issues/${v.nummer}`, { fetchImpl, token, wacht })
+    if (r.fout) { o.beperkt.push(`volg:${v.nummer}:${schoon(r.fout, 30)}`); onbekend('volg'); continue }
     const j = r.json || {}
-    const c = await haal(`https://api.github.com/repos/${v.repo}/issues/${v.nummer}/comments?per_page=100`, { fetchImpl, token })
-    if (c.fout) o.beperkt.push(`volg-reacties:${v.nummer}:${schoon(c.fout, 20)}`)
+    const c = await haal(`https://api.github.com/repos/${v.repo}/issues/${v.nummer}/comments?per_page=100`, { fetchImpl, token, wacht })
+    if (c.fout) { o.beperkt.push(`volg-reacties:${v.nummer}:${schoon(c.fout, 30)}`); onbekend('volg') }
     const extern = c.fout || !Array.isArray(c.json) ? null : c.json.filter((x) => x && x.user && typeof x.user.login === 'string' && x.user.login.toLowerCase() !== EIGEN_GEBRUIKER).length
     o.volg.push({ repo: v.repo, nummer: v.nummer, reacties: getal(j.comments), extern: getal(extern), staat: j.state === 'closed' ? 'closed' : 'open' })
   }
@@ -132,7 +149,8 @@ export function valideer(d) {
     .map((i) => ({ repo: i.repo, url: i.url, soort: i.url.includes('/pull/') ? 'pull' : 'issue', bijgewerkt: datum(i.bijgewerkt), titel: schoon(i.titel) }))
   const volg = lijst(d.volg).filter((v) => v && VOLG.some((w) => w.repo === v.repo && w.nummer === v.nummer) && (v.staat === 'open' || v.staat === 'closed')).map((v) => ({ repo: v.repo, nummer: v.nummer, reacties: getal(v.reacties), extern: getal(v.extern), staat: v.staat }))
   const beperkt = lijst(d.beperkt || []).map((b) => schoon(b, 40))
-  return { datum: d.datum, adopters, vermeldingen: items(d.vermeldingen), pijn: items(d.pijn), volg, npm: getal(d.npm), pypi: getal(d.pypi), ster: getal(d.ster), beperkt }
+  const onleesbaar = CATEGORIEEN.filter((c) => (Array.isArray(d.onleesbaar) ? d.onleesbaar : []).includes(c))
+  return { datum: d.datum, adopters, vermeldingen: items(d.vermeldingen), pijn: items(d.pijn), volg, npm: getal(d.npm), pypi: getal(d.pypi), ster: getal(d.ster), beperkt, onleesbaar }
 }
 
 // wat is er nieuw ten opzichte van wat al gezien is? Alleen echte signalen: een nieuwe bouwer, een nieuwe vermelding of pijnmelding, een reactie of statuswijziging op onze eigen berichten
@@ -153,7 +171,7 @@ export function bijwerkenGezien(zien, m) {
 
 export function tabel(rijen) {
   const kop = '| date | npm downloads last week | PyPI downloads last week | public projects that build with the AWS SDK | public mentions | public problem reports | comments by others on our two posts | stars |\n|---|---|---|---|---|---|---|---|'
-  const regel = (r) => `| ${r.datum} | ${r.npm ?? 'n/a'} | ${r.pypi ?? 'n/a'} | ${r.adopters} | ${r.vermeldingen} | ${r.pijn} | ${r.reacties} | ${r.ster ?? 'n/a'} |`
+  const regel = (r) => `| ${r.datum} | ${r.npm ?? 'n/a'} | ${r.pypi ?? 'n/a'} | ${r.adopters ?? 'n/a'} | ${r.vermeldingen ?? 'n/a'} | ${r.pijn ?? 'n/a'} | ${r.reacties ?? 'n/a'} | ${r.ster ?? 'n/a'} |`
   return [kop, ...rijen.slice(-26).map(regel)].join('\n')
 }
 
@@ -178,12 +196,14 @@ export function publiceer(map, { root = ROOT } = {}) {
   try { h = JSON.parse(fs.readFileSync(hist, 'utf8')) } catch { /* eerste keer */ }
   const nieuw = vergelijk(h.gezien, m)
   const reacties = m.volg.reduce((s, v) => s + (v.extern || 0), 0)
-  const rij = { datum: m.datum, npm: m.npm, pypi: m.pypi, adopters: m.adopters.length, vermeldingen: m.vermeldingen.length, pijn: m.pijn.length, reacties, ster: m.ster }
+  const onbekend = (c) => m.onleesbaar.includes(c)
+  // een bron die niet te lezen was geeft n/a in de tabel, nooit een nul
+  const rij = { datum: m.datum, npm: m.npm, pypi: m.pypi, adopters: onbekend('adopters') ? null : m.adopters.length, vermeldingen: onbekend('vermeldingen') ? null : m.vermeldingen.length, pijn: onbekend('pijn') ? null : m.pijn.length, reacties: onbekend('volg') || m.volg.length < VOLG.length ? null : reacties, ster: m.ster }
   h.rijen = [...(h.rijen || []).filter((r) => r.datum !== m.datum), rij].slice(-104)
   h.gezien = bijwerkenGezien(h.gezien, m)
   fs.mkdirSync(path.dirname(hist), { recursive: true })
   fs.writeFileSync(hist, JSON.stringify(h, null, 1) + '\n')
-  const md = `# Signals\n\nWeekly count from public sources of whether there is demand for the seller self-check. Nobody is contacted: the job reads public GitHub, npm and PyPI numbers, writes this table and opens an issue only when something new appears (a new public project that builds with the AWS SDK, a new mention or problem report, a comment by someone else on our two posts). These are public numbers: they say nothing about private sellers.\n\n${tabel(h.rijen)}\n\nPublic projects that build with the AWS SDK now: ${m.adopters.length === 0 ? 'none found' : m.adopters.map((a) => a.repo).join(', ')}.\n${m.beperkt.length ? `\nSources that could not be read this week: ${m.beperkt.join(', ')}.\n` : ''}`
+  const md = `# Signals\n\nWeekly count from public sources of whether there is demand for the seller self-check. Nobody is contacted: the job reads public GitHub, npm and PyPI numbers, writes this table and opens an issue only when something new appears (a new public project that builds with the AWS SDK, a new mention or problem report, a comment by someone else on our two posts). These are public numbers: they say nothing about private sellers.\n\n${tabel(h.rijen)}\n\nPublic projects that build with the AWS SDK now: ${onbekend('adopters') ? 'could not be counted this week' + (m.adopters.length ? ` (found so far: ${m.adopters.map((a) => a.repo).join(', ')})` : '') : m.adopters.length === 0 ? 'none found' : m.adopters.map((a) => a.repo).join(', ')}.\n${m.beperkt.length ? `\nSources that could not be read this week: ${m.beperkt.join(', ')}.\n` : ''}`
   fs.writeFileSync(path.join(root, 'SIGNALS.md'), md)
   const body = nieuw.nieuw ? issueTekst(nieuw, m) : ''
   if (body) fs.writeFileSync(path.join(map, 'issue-body.md'), body)
