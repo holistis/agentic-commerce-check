@@ -1,0 +1,87 @@
+name: npm-publish
+
+# Publishes this package to npm from CI, never from a laptop (the account's second factor is a security key that the npm command line cannot use,
+# and using a recovery code puts a 72 hour hold on the account). Manual only: a human decides when, and the version that goes out is whatever package.json says at that moment.
+#
+# THE FIRST RELEASE needs a token, because npm cannot configure a trusted publisher for a package name that does not exist yet. The token lives in the repository secret NPM_TOKEN
+# (a short-lived granular access token) and is removed again right after the first release; then the trusted publisher is configured on npmjs.com for exactly this repository and this
+# file name, and later releases use no token at all (the empty NODE_AUTH_TOKEN below falls through to the OIDC identity of this run).
+#
+# THE ORDER IS THE POINT. Nothing is published before the suite passes, before the clean-install check passes, before the version is confirmed absent from the registry.
+# After the publish the registry is read from outside and the published package is run from an empty folder.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bevestig:
+        description: 'Type publish to confirm'
+        required: true
+        default: ''
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CONFIRM: ${{ inputs.bevestig }}
+    steps:
+      - name: Refuse unless the dispatch said publish
+        run: |
+          if [ "$CONFIRM" != "publish" ]; then echo "the confirmation box did not say publish, stopping before anything happens"; exit 1; fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: npm must be new enough for trusted publishing, and say so out loud
+        run: |
+          npm install -g npm@latest
+          V=$(npm --version)
+          echo "npm: $V"
+          node -e 'const need=[11,5,1];const have=process.argv[1].split(".").map(Number);for(let i=0;i<3;i++){if((have[i]??0)>need[i])break;if((have[i]??0)<need[i]){console.error("npm "+process.argv[1]+" is too old, 11.5.1 is the floor");process.exit(1)}}' "$V"
+      - name: The package must be ready to publish (not private, public access)
+        run: |
+          node -e 'const p=require("./package.json");if(p.private===true){console.error("package.json still says private: true");process.exit(1)}if(!p.bin||!p.files||!p.version){console.error("package.json is incomplete");process.exit(1)}console.log(p.name+"@"+p.version)'
+      - name: The suite and the claims gate must pass before anything is published
+        run: |
+          node --test test/seller-check.test.mjs test/guard.test.mjs test/diagnose.test.mjs test/normalise.test.mjs test/mcp.test.mjs test/cli-agents.test.mjs test/fuzz.test.mjs test/drift.test.mjs test/docs-watch.test.mjs test/robust.test.mjs test/workflows.test.mjs test/collect.test.mjs
+          node tools/claims.mjs
+          node tools/seller-check.mjs --self-test
+      - name: The packed package must install cleanly from an empty folder
+        run: node test/pack-install.mjs
+      - name: Read the version, and refuse if it is already on the registry
+        id: versie
+        run: |
+          V=$(node -p "require('./package.json').version")
+          N=$(node -p "require('./package.json').name")
+          echo "name=$N" >> "$GITHUB_OUTPUT"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" "https://registry.npmjs.org/$N/$V")
+          echo "registry answered $CODE for $N@$V"
+          if [ "$CODE" = "200" ]; then echo "that version already exists, nothing to do"; exit 1; fi
+      - name: Publish (with the one-time token on the first release, with the OIDC identity afterwards)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          # no registry-url in setup-node on purpose: it writes an .npmrc that expects a token and breaks the OIDC route
+          if [ -n "$NODE_AUTH_TOKEN" ]; then printf '//registry.npmjs.org/:_authToken=%s\n' "$NODE_AUTH_TOKEN" > "$RUNNER_TEMP/npmrc"; export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc"; echo "publishing with the one-time token"; else echo "publishing with the OIDC identity of this run"; fi
+          npm publish --provenance --access public
+      - name: Check from outside what the registry now serves, and run the published package from an empty folder
+        env:
+          N: ${{ steps.versie.outputs.name }}
+          V: ${{ steps.versie.outputs.version }}
+        run: |
+          for i in $(seq 1 30); do
+            VER=$(curl -s "https://registry.npmjs.org/$N/latest" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).version)}catch{console.log("")}})')
+            echo "registry says latest is: $VER"
+            if [ "$VER" = "$V" ]; then break; fi
+            sleep 10
+          done
+          [ "$VER" = "$V" ] || { echo "the registry does not serve $V yet"; exit 1; }
+          mkdir /tmp/uit && cd /tmp/uit && npm init -y > /dev/null
+          npx --yes "$N@$V" --self-test | tail -1
+          npx --yes "$N@$V" --version
