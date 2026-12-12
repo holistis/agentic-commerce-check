@@ -61,3 +61,16 @@ test('de controle laat toe wat hoort: een uitdrukking in with of env, een taak d
   assert.deepEqual(controleer(GOED.replace('    runs-on: ubuntu-latest\n', '    runs-on: ubuntu-latest\n    permissions:\n      contents: write\n').replace('        with:\n          persist-credentials: false\n', '')), [])
   assert.deepEqual(controleer(GOED + '      - uses: ./lokaal\n'), [])
 })
+
+
+test('de publicatiewerkstroom is alleen met de hand te starten, vraagt om bevestiging, publiceert pas na de proeven en de controle van de versie, en gebruikt herkomstbewijs', () => {
+  const t = fs.readFileSync(path.join(DIR, 'npm-publish.yml'), 'utf8')
+  const triggers = t.split('\njobs:')[0]
+  assert.match(triggers, /workflow_dispatch:/); assert.doesNotMatch(triggers, /\n  (push|pull_request|schedule|release|workflow_run):/)
+  assert.match(t, /Type publish to confirm/); assert.ok(t.includes('"$CONFIRM" != "publish"'))
+  assert.match(t, /npm publish --provenance --access public/); assert.match(t, /id-token: write/)
+  const volgorde = ['Refuse unless the dispatch', 'The package must be ready', 'The suite and the claims gate', 'The packed package must install cleanly', 'Read the version, and refuse', 'Publish (with the one-time token', 'Check from outside']
+  let vorige = -1
+  for (const stap of volgorde) { const i = t.indexOf(stap); assert.ok(i > vorige, stap + ' staat niet op zijn plaats'); vorige = i }
+  assert.ok(!/registry-url/.test(t.replace(/#[^\n]*/g, '')), 'geen registry-url: die zet een leeg token neer en breekt de route zonder token')
+})
