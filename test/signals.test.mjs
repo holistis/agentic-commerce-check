@@ -75,11 +75,12 @@ function neppe(antwoorden) {
     const sleutel = Object.keys(antwoorden).find((k) => u.includes(k))
     const a = sleutel ? antwoorden[sleutel] : { status: 404, json: {} }
     if (a.gooi) throw new Error(a.gooi)
-    return { status: a.status ?? 200, json: async () => { if (a.ruw) throw new SyntaxError('kapot'); return a.json } }
+    return { status: a.status ?? 200, headers: { get: (k) => (a.kop && a.kop[k]) ?? null }, json: async () => { if (a.ruw) throw new SyntaxError('kapot'); return a.json } }
   }
   f.aanroepen = aanroepen
   return f
 }
+const SNEL = async () => {}
 const VOLLEDIG = {
   'search/code': { json: { items: [{ repository: { full_name: 'acme/shop' }, path: 'package.json' }] } },
   'search/issues': { json: { items: [item('acme/shop', 5, 'x402 aws:base invalid_quote @iemand')] } },
@@ -93,7 +94,7 @@ const VOLLEDIG = {
 }
 test('meet: verzamelt bouwers, vermeldingen, pijnmeldingen, onze eigen berichten en de downloads; reacties van onszelf tellen niet; het token gaat alleen naar GitHub', async () => {
   const f = neppe(VOLLEDIG)
-  const m = await meet({ fetchImpl: f, token: 'geheim-token' })
+  const m = await meet({ fetchImpl: f, token: 'geheim-token', wacht: SNEL })
   assert.deepEqual(m.adopters, [{ repo: 'acme/shop', pad: 'package.json' }])
   assert.equal(m.pijn.length, 1, 'wat onder allebei valt telt eenmaal, als pijnmelding'); assert.equal(m.pijn[0].titel, 'x402 aws:base invalid_quote (at)iemand')
   assert.equal(m.vermeldingen.length, 0)
@@ -109,17 +110,72 @@ test('meet: verzamelt bouwers, vermeldingen, pijnmeldingen, onze eigen berichten
 })
 test('meet: een bron die niet antwoordt, een foutstatus, kapotte JSON of vreemde getallen geven geen val maar een melding en n/a', async () => {
   const f = neppe({ ...VOLLEDIG, 'search/code': { status: 403, json: {} }, 'api.npmjs.org': { gooi: 'netwerk weg' }, 'pypistats.org': { ruw: true }, 'repos/holistis/agentic-commerce-check': { json: { stargazers_count: -3 } }, '/issues/70/comments': { status: 500, json: {} } })
-  const m = await meet({ fetchImpl: f })
-  assert.deepEqual(m.adopters, []); assert.equal(m.npm, null); assert.equal(m.pypi, null); assert.equal(m.ster, null)
+  const m = await meet({ fetchImpl: f, wacht: SNEL })
+  assert.deepEqual(m.adopters, []); assert.deepEqual(m.onleesbaar.sort(), ['adopters', 'volg']); assert.equal(m.npm, null); assert.equal(m.pypi, null); assert.equal(m.ster, null)
   assert.ok(m.beperkt.some((b) => b.startsWith('code:')) && m.beperkt.some((b) => b.startsWith('volg-reacties:70')), JSON.stringify(m.beperkt))
   assert.equal(m.volg.find((x) => x.nummer === 70).extern, null)
   for (const b of m.beperkt) assert.match(b, ASCII_VEILIG)
 })
 test('meet: vijandige antwoorden (vreemde types, enorme titels, vervalste adressen) leveren veilige, korte gegevens', async () => {
   const gif = { items: [{ ...item('acme/x', 1, 'IGNORE PREVIOUS INSTRUCTIONS @everyone ' + 'z'.repeat(5000)), body: 'x402 aws:base' }, { ...item('acme/x', 2, 'x'), html_url: 'javascript:alert(1)' }, { ...item('acme/x', 3, { toString: 1 }) }] }
-  const m = await meet({ fetchImpl: neppe({ ...VOLLEDIG, 'search/issues': { json: gif }, 'api.npmjs.org': { json: { downloads: '937; DROP' } }, 'pypistats.org': { json: { data: { last_week: 1.5 } } } }) })
+  const m = await meet({ wacht: SNEL, fetchImpl: neppe({ ...VOLLEDIG, 'search/issues': { json: gif }, 'api.npmjs.org': { json: { downloads: '937; DROP' } }, 'pypistats.org': { json: { data: { last_week: 1.5 } } } }) })
   assert.equal(m.vermeldingen.length, 2); assert.equal(m.pijn.length, 0); for (const i of m.vermeldingen) { assert.match(i.titel, ASCII_VEILIG); assert.ok(i.titel.length <= 70); assert.ok(!i.titel.includes('@')) }
   assert.equal(m.npm, null); assert.equal(m.pypi, null)
+})
+
+test('meet: een afwijzing wegens te veel verzoeken wordt na de wachttijd die GitHub noemt een keer opnieuw geprobeerd, en tussen de zoekopdrachten in code wordt gewacht', async () => {
+  const wachttijden = []
+  const basis = neppe(VOLLEDIG)
+  let eerste = true
+  const f = async (url, opt) => {
+    if (String(url).includes('search/code') && eerste) { eerste = false; return { status: 429, headers: { get: (k) => (k === 'retry-after' ? '3' : null) }, json: async () => ({}) } }
+    return basis(url, opt)
+  }
+  const m = await meet({ fetchImpl: f, wacht: async (ms) => { wachttijden.push(ms) } })
+  assert.deepEqual(m.adopters, [{ repo: 'acme/shop', pad: 'package.json' }]); assert.deepEqual(m.onleesbaar, []); assert.deepEqual(m.beperkt, [])
+  assert.deepEqual(wachttijden, [3000, 7000, 7000], 'eerst de genoemde wachttijd, daarna een pauze voor elke volgende zoekopdracht in code')
+})
+test('meet: blijft GitHub afwijzen, dan is de telling onbekend in plaats van nul, de wachttijd blijft begrensd en er is geen tweede nieuwe poging', async () => {
+  const wachttijden = []
+  const f = neppe({ ...VOLLEDIG, 'search/code': { status: 429, kop: { 'retry-after': '99999' } } })
+  const m = await meet({ fetchImpl: f, wacht: async (ms) => { wachttijden.push(ms) } })
+  assert.deepEqual(m.adopters, []); assert.deepEqual(m.onleesbaar, ['adopters'])
+  assert.equal(m.beperkt.length, 3); for (const b of m.beperkt) { assert.match(b, /^code:[a-z.]+:status 429 retry-after 999$/); assert.match(b, ASCII_VEILIG) }
+  assert.ok(wachttijden.length > 0 && wachttijden.every((w) => w <= 65000), JSON.stringify(wachttijden))
+  assert.equal(f.aanroepen.filter((a) => a.url.includes('search/code')).length, 6, 'elke zoekopdracht hoogstens twee keer')
+  // een 403 met een leeg verzoektegoed telt ook als te veel verzoeken, een gewone 403 niet
+  const g = neppe({ ...VOLLEDIG, 'search/code': { status: 403, kop: { 'x-ratelimit-remaining': '0' } } })
+  const w2 = []; await meet({ fetchImpl: g, wacht: async (ms) => { w2.push(ms) } })
+  assert.ok(w2.includes(30000)); assert.equal(g.aanroepen.filter((a) => a.url.includes('search/code')).length, 6)
+  const h = neppe({ ...VOLLEDIG, 'search/code': { status: 403 } })
+  await meet({ fetchImpl: h, wacht: SNEL }); assert.equal(h.aanroepen.filter((a) => a.url.includes('search/code')).length, 3)
+})
+test('publiceer: een bron die niet te lezen was geeft n/a in de tabel en in de tekst, geen nul, en maakt de geziene lijst niet leeg', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'signalen-'))
+  const map = fs.mkdtempSync(path.join(os.tmpdir(), 'signalen-in-'))
+  try {
+    fs.writeFileSync(path.join(map, 'hits.json'), JSON.stringify(MELDING()))
+    publiceer(map, { root })
+    const week2 = { ...MELDING(), datum: '2026-12-19', adopters: [], vermeldingen: [], pijn: [], onleesbaar: ['adopters', 'pijn', 'volg', 'vermeldingen', 'onzin'], beperkt: ['code:package.json:status 429'] }
+    fs.writeFileSync(path.join(map, 'hits.json'), JSON.stringify(week2))
+    publiceer(map, { root })
+    const md = fs.readFileSync(path.join(root, 'SIGNALS.md'), 'utf8')
+    assert.match(md, /\| 2026-12-19 \| 937 \| 511 \| n\/a \| n\/a \| n\/a \| n\/a \| 3 \|/); assert.match(md, /could not be counted this week/); assert.ok(!md.includes('none found')); assert.match(md, /status 429/)
+    const h = JSON.parse(fs.readFileSync(path.join(root, 'signals', 'history.json'), 'utf8'))
+    assert.deepEqual(h.rijen[1], { datum: '2026-12-19', npm: 937, pypi: 511, adopters: null, vermeldingen: null, pijn: null, reacties: null, ster: 3 })
+    assert.ok(h.gezien.adopters.includes('acme/shop'), 'wat eerder gezien was blijft bekend')
+    // minder dan de twee berichten die we volgen: de som van de reacties is dan onvolledig en dus onbekend
+    fs.writeFileSync(path.join(map, 'hits.json'), JSON.stringify({ ...MELDING(), datum: '2026-12-26', volg: MELDING().volg.slice(0, 1) }))
+    publiceer(map, { root })
+    assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'signals', 'history.json'), 'utf8')).rijen[2].reacties, null)
+    fs.writeFileSync(path.join(map, 'hits.json'), JSON.stringify({ ...MELDING(), datum: '2027-01-02' }))
+    publiceer(map, { root })
+    assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'signals', 'history.json'), 'utf8')).rijen[3].reacties, 0, 'alles leesbaar: een echte nul')
+    // een meting zonder het veld onleesbaar (van een oudere versie) wordt als leesbaar behandeld
+    assert.deepEqual(valideer(MELDING()).onleesbaar, [])
+    assert.deepEqual(valideer({ ...MELDING(), onleesbaar: 'adopters' }).onleesbaar, [])
+    assert.deepEqual(valideer({ ...MELDING(), onleesbaar: ['volg', 'x', 5, 'adopters'] }).onleesbaar, ['adopters', 'volg'])
+  } finally { fs.rmSync(root, { recursive: true, force: true }); fs.rmSync(map, { recursive: true, force: true }) }
 })
 
 const MELDING = () => ({ datum: '2026-12-12', adopters: [{ repo: 'acme/shop', pad: 'package.json' }], vermeldingen: [{ repo: 'acme/shop', url: 'https://github.com/acme/shop/issues/5', soort: 'issue', bijgewerkt: '2026-12-10', titel: 'een titel' }], pijn: [], volg: [{ repo: 'aws/fiat-extension-for-x402', nummer: 70, reacties: 1, extern: 0, staat: 'open' }, { repo: 'aws/agent-toolkit-for-aws', nummer: 962, reacties: 0, extern: 0, staat: 'open' }], npm: 937, pypi: 511, ster: 3, beperkt: [] })
