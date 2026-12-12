@@ -5,7 +5,7 @@ description: Checks a seller endpoint of AWS Marketplace Agentic Commerce (x402,
 
 # Check an Agentic Commerce seller endpoint
 
-This is a read-only check from the outside. It complements, and does not replace, the AWS skill `aws-marketplace-agentic-commerce` that builds the endpoint: that skill ends with a short check of four values in the quote, this one checks the quote signature, the key set and the refusal behavior as well.
+This is a check from the outside: it sends unpaid requests only and does not submit a payment, but the seller sees the requests in its logs and each unpaid request makes the seller sign a quote. It complements, and does not replace, the AWS skill `aws-marketplace-agentic-commerce` that builds the endpoint: that skill ends with a short check of four values in the quote, this one checks the quote signature, the key set and the refusal behavior as well.
 
 ## Before you run it
 
