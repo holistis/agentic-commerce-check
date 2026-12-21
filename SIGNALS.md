@@ -6,5 +6,6 @@ Weekly count from public sources of whether there is demand for the seller self-
 |---|---|---|---|---|---|---|---|
 | 2026-12-12 | 937 | 511 | 2 | 12 | 3 | 0 | 0 |
 | 2026-12-14 | 1023 | 459 | 2 | 12 | 3 | 0 | 0 |
+| 2026-12-21 | 1047 | 260 | 2 | 12 | 3 | 0 | 0 |
 
 Public projects that build with the AWS SDK now: MikeyPetrillo/Agent402, domondi1/inferrail.
