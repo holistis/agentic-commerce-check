@@ -29,6 +29,16 @@
    "pijn": 3,
    "reacties": 0,
    "ster": 0
+  },
+  {
+   "datum": "2026-12-28",
+   "npm": 821,
+   "pypi": 597,
+   "adopters": null,
+   "vermeldingen": 12,
+   "pijn": 3,
+   "reacties": 1,
+   "ster": 0
   }
  ],
  "gezien": {
@@ -55,8 +65,8 @@
   ],
   "volg": {
    "aws/fiat-extension-for-x402#70": {
-    "extern": 0,
-    "staat": "open"
+    "extern": 1,
+    "staat": "closed"
    },
    "aws/agent-toolkit-for-aws#962": {
     "extern": 0,
